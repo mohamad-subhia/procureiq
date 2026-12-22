@@ -1,0 +1,11 @@
+{
+  "name": "procureiq",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "hq:dev": "npm run dev -w @procureiq/hq",
+    "hq:build": "npm run build -w @procureiq/hq",
+    "hq:start": "npm run start -w @procureiq/hq",
+    "hq:test": "npm run test -w @procureiq/hq"
+  }
+}

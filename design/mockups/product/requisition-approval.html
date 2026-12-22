@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR-2026-04193 approval · ProcureIQ · P1-008 mockup</title>
+<!-- Design artifact (Phase 1, P1-008). Static, self-contained: no scripts, no CDNs, fonts or images, no style attributes.
+     Strings are hard-coded for review; the product reads all strings from i18n catalogs (de/en).
+     All figures come from design/data/nordic-marine/*.json (commit 853bd14). Elements with data-src are checked by the P1-008 trace script. -->
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="product.css">
+</head>
+<body>
+<svg class="piq-sr-only" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="piq-logomark" viewBox="0 0 48 48">
+      <rect class="lg-bg" width="48" height="48" rx="12"/>
+      <path class="lg-fg" d="M16 36V12h10a8 8 0 0 1 0 16h-4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="lg-node" cx="26" cy="20" r="2.75"/>
+      <path class="lg-layer" d="M24 36h9" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.75v.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.25"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4.5l8 6.5V20h-5.5v-5h-5v5H4z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.5l2 10.5h10.5l2-7.5H7"/><circle cx="9.5" cy="19" r="1.25"/><circle cx="17" cy="19" r="1.25"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3.5 20V10l5 3V10l5 3V5h4l1 15z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0zM12 16.5v4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5h12l2.5 8.5V19h-17z"/><path d="M3.5 13.5H9l1 2h4l1-2h5.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 3 3v6.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16 14a4.5 4.5 0 0 1 4.5 4.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </defs>
+</svg>
+<a class="piq-skip-link" href="#main">Skip to content</a>
+<div class="mk-annot" role="note"><strong>Static design mockup · P1-008</strong> · not a running product · capability labels show the IA target label (P1-004), not current build status · every figure is read from the committed synthetic dataset</div>
+<div class="piq-app">
+  <header class="piq-topbar">
+    <a class="piq-topbar__brand" href="#"><svg width="28" height="28" aria-hidden="true"><use href="#piq-logomark"/></svg>ProcureIQ</a>
+    <span class="piq-topbar__tenant">Nordic Marine Industries GmbH</span>
+    <span class="piq-demo-marker mk-topbar-marker"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data</span>
+    <span class="piq-spacer"></span>
+    <div class="piq-topbar__search" role="search"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-search"/></svg><label class="piq-sr-only" for="gs">Search suppliers, POs, invoices (Ctrl+K)</label><input id="gs" placeholder="Search suppliers, POs, invoices (Ctrl+K)"></div>
+    <button class="piq-topbar__icon-btn" type="button" aria-label="Notifications"><svg class="piq-icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    <span class="piq-avatar piq-avatar--sm mk-avatar-chrome" role="img" aria-label="Signed in as Tomasz Wydmiński (CAT)">TW</span>
+    <button class="piq-btn piq-btn--ghost piq-btn--sm mk-avatar-chrome" type="button">Sign out</button>
+  </header>
+  <nav class="piq-sidenav" aria-label="Main">
+    <div class="piq-sidenav__section piq-overline">Workspace</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-home"/></svg><span class="piq-sidenav__label">Home</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-inbox"/></svg><span class="piq-sidenav__label">Inbox</span></a><div class="piq-sidenav__section piq-overline">Source-to-Pay</div><a class="piq-sidenav__item" href="#" aria-current="page"><svg class="piq-icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="piq-sidenav__label">Procurement</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-factory"/></svg><span class="piq-sidenav__label">Suppliers</span></a><div class="piq-sidenav__section piq-overline">Insights</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Spend analytics</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-target"/></svg><span class="piq-sidenav__label">KPIs</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-spark"/></svg><span class="piq-sidenav__label">AI intelligence</span></a><div class="piq-sidenav__section piq-overline">Data &amp; integrations</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-plug"/></svg><span class="piq-sidenav__label">Integration center</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-db"/></svg><span class="piq-sidenav__label">ETL &amp; data quality</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Power BI</span><span class="piq-badge piq-badge--warning">MOCK</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-flow"/></svg><span class="piq-sidenav__label">Power Automate</span><span class="piq-badge piq-badge--warning">MOCK</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-db"/></svg><span class="piq-sidenav__label">SAP</span><span class="piq-badge piq-badge--warning">MOCK</span></a><div class="piq-sidenav__section piq-overline">Administration</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-shield"/></svg><span class="piq-sidenav__label">Security &amp; admin</span></a>
+  </nav>
+  <main class="piq-app__main" id="main" tabindex="-1">
+    <div class="piq-demo-banner"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data · fictional tenant Nordic Marine Industries GmbH, synthetic figures (design/data/nordic-marine, commit 853bd14)</div>
+    <nav class="piq-breadcrumbs mk-sp-4" aria-label="Breadcrumb"><ol><li><a href="#">Procurement</a></li><li><a href="#">Requisitions</a></li><li><span aria-current="page">PR-2026-04193</span></li></ol></nav>
+    <!-- rev 2026-12-03b (IA-9): parent crumb is the Requisitions section (route `B/procurement/requisitions/{reqId}`), not Approvals, per IA §9.1 (hierarchy, not history). -->
+
+    <div class="piq-page-header mk-sp-2">
+      <div class="piq-page-header__text">
+        <h1 class="piq-page-header__title">Controllable pitch propeller hub (+2 items) <span class="piq-capability piq-capability--live">Live</span></h1>
+        <p class="piq-page-header__subtitle"><span class="piq-row"><span class="mk-strong">PR-2026-04193</span><span class="piq-status piq-status--warning">Pending approval</span><span class="piq-badge piq-badge--brand">Band D</span><span>SAP PR 0010041193</span><span class="piq-badge piq-badge--warning">MOCK</span></span></p>
+      </div>
+      <div class="piq-page-header__actions"><button class="piq-btn piq-btn--secondary" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-download"/></svg>Print</button></div>
+    </div>
+    <nav class="piq-tabs mk-tabs-nav" aria-label="Requisition">
+      <a class="piq-tab" href="#" aria-current="page">Approval</a><a class="piq-tab" href="#">Items (3)</a><a class="piq-tab" href="#">Attachments</a><a class="piq-tab" href="#history">History</a>
+    </nav>
+    <div class="mk-split">
+      <div class="piq-stack">
+        <section class="piq-card" aria-labelledby="what-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="what-h">What you are approving</h2><span class="piq-spacer"></span><span class="piq-demo-marker">Demo data</span></div>
+          <div class="piq-card__body piq-stack">
+            <div class="piq-row"><span class="mk-match__amount" data-src="requisitions.json:PR-2026-04193.estimated_amount_eur" data-lang="en">€353,250.00</span><span class="mk-muted">estimated, net, EUR</span></div>
+            <dl class="mk-dl">
+              <dt>Requester</dt><dd>Tobias Krüger <span class="mk-caption">U-007 · Requester</span></dd>
+              <dt>Plant / cost centre</dt><dd>Rostock (RO01) · ROS-4200 Outfitting &amp; assembly</dd>
+              <dt>Category</dt><dd>PRP · Propulsion</dd>
+              <dt>Supplier</dt><dd>Not yet selected <span class="mk-caption">— suggested_supplier_id is empty; the buyer's sourcing check happens at PO creation (not an approval step, ODR-003 D1)</span></dd>
+              <dt>Created / submitted</dt><dd>24 Nov 2026 / 25 Nov 2026</dd>
+              <dt>Needed by</dt><dd>29 Mar 2027</dd>
+              <dt>SoD check</dt><dd><span class="piq-status piq-status--success">Passed</span> <span class="mk-caption">requester U-007 ≠ approver U-012; you are not the PO creator</span></dd>
+            </dl>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="band-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="band-h">Approval band (ODR-003 D1)</h2><span class="piq-spacer"></span><span class="mk-caption">ODR-003 D1 (product default, tenant-configurable)</span></div>
+          <div class="piq-card__body piq-stack">
+            <div class="mk-bands"><div class="mk-band mk-band--in"><b>Band A</b>≤ €5,000<br>Cost-centre manager<br><span class="mk-strong">Applies</span></div><div class="mk-band mk-band--in"><b>Band B</b>> €5,000<br>Category manager<br><span class="mk-strong">Applies</span></div><div class="mk-band mk-band--in"><b>Band C</b>> €25,000<br>Procurement manager<br><span class="mk-strong">Applies</span></div><div class="mk-band mk-band--hit"><b>Band D</b>> €250,000<br>Finance controller ∥ PM<br><span class="mk-strong">This requisition</span></div><div class="mk-band mk-band--out"><b>Band E</b>> €1,000,000<br>Executive<br><span class="mk-strong">Not applicable</span></div></div>
+            <p class="mk-caption">€353,250.00 is above €250,000 and not above €1,000,000 → band D: levels A + B + C + D. Bands are cumulative; band E is not required.</p>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="chain-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="chain-h">Approval route</h2><span class="piq-spacer"></span><span class="mk-caption">4 approvers · 1 of 4 decided</span></div>
+          <div class="piq-card__body"><ol class="mk-steps"><li class="mk-step mk-step--done"><span class="mk-step__dot" aria-hidden="true"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-check"/></svg></span><div class="mk-step__body"><div class="piq-row"><span class="mk-strong">Level 1 · Band A · Cost-centre manager</span><span class="piq-spacer"></span><span class="piq-status piq-status--success">Approved</span></div><span class="mk-small">Birte Wellhöft <span class="mk-caption">U-017</span> · 25 Nov 2026</span></div></li><li class="mk-step mk-step--current"><span class="mk-step__dot" aria-hidden="true">B</span><div class="mk-step__body"><div class="piq-row"><span class="mk-strong">Level 2 · Band B · Category manager</span><span class="piq-spacer"></span><span class="piq-status piq-status--warning">Pending — your decision</span></div><span class="mk-small">Tomasz Wydmiński (you) <span class="mk-caption">U-012</span> · since 25 Nov 2026 (5 days)</span></div></li><li class="mk-step"><span class="mk-step__dot" aria-hidden="true">C/D</span><div class="mk-parallel"><div class="mk-parallel__label"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-flow"/></svg>Levels 3 and 4 run in parallel (ODR-003 D1: band D adds the Finance controller in parallel with the Procurement manager)</div><div class="mk-step__body"><div class="piq-row"><span class="mk-strong">Level 3 · Band C · Procurement manager</span><span class="piq-spacer"></span><span class="piq-status">Not started</span></div><span class="mk-small">Dr. Katrin Albers <span class="mk-caption">U-001</span></span></div><div class="mk-step__body"><div class="piq-row"><span class="mk-strong">Level 4 · Band D · Finance controller</span><span class="piq-spacer"></span><span class="piq-status">Not started</span></div><span class="mk-small">Sabine Reuter <span class="mk-caption">U-008</span></span></div></div></li></ol></div>
+        </section>
+        <section class="piq-card" aria-labelledby="it-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="it-h">Items</h2></div>
+          <div class="piq-table-wrap"><table class="piq-table piq-table--dense"><caption class="piq-sr-only">Requisition items</caption>
+            <thead><tr><th scope="col" class="piq-num">Line</th><th scope="col">Item</th><th scope="col">Material group</th><th scope="col" class="piq-num">Qty</th><th scope="col">Unit</th></tr></thead>
+            <tbody><tr><td class="piq-num">10</td><td>Controllable pitch propeller hub</td><td>PRP-02 · Propellers &amp; shafts</td><td class="piq-num">1</td><td>pc</td></tr><tr><td class="piq-num">20</td><td>Diesel generator set 1,200 kW</td><td>PRP-01 · Main engines &amp; gensets</td><td class="piq-num">1</td><td>pc</td></tr><tr><td class="piq-num">30</td><td>Reduction gearbox 2,000 kW</td><td>PRP-04 · Gearboxes &amp; couplings</td><td class="piq-num">1</td><td>pc</td></tr></tbody></table></div>
+          <div class="piq-card__body"><p class="mk-caption">Line values are not itemised in the source record; the estimate is held at header level (requisitions.json has no line prices).</p></div>
+        </section>
+        <section class="piq-card" id="history" aria-labelledby="hi-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="hi-h">History (audit trail)</h2><span class="piq-spacer"></span><span class="mk-caption">Append-only · dates from requisitions.json (no times in source)</span></div>
+          <div class="piq-card__body"><ol class="mk-timeline">
+            <li><time>24 Nov 2026</time>Tobias Krüger created requisition PR-2026-04193 (€353,250.00)</li>
+            <li><time>25 Nov 2026</time>Tobias Krüger submitted for approval · route computed: band D (A + B + C + D)</li>
+            <li><time>25 Nov 2026</time>Birte Wellhöft approved level 1 (cost-centre manager, ROS-4200)</li>
+            <li><time>25 Nov 2026</time>Assigned to Tomasz Wydmiński (category manager, PRP) · pending 5 days as of 30 Nov 2026</li>
+          </ol></div>
+        </section>
+      </div>
+      <aside class="piq-stack" aria-label="Decision">
+        <section class="piq-card mk-decision" aria-labelledby="dec-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="dec-h">Your decision</h2></div>
+          <div class="piq-card__body piq-stack">
+            <dl class="mk-dl"><dt>Amount</dt><dd class="mk-strong">€353,250.00</dd><dt>Band</dt><dd>D · level 2 of 4</dd><dt>Next</dt><dd>Dr. Katrin Albers ∥ Sabine Reuter</dd></dl>
+            <div class="piq-field"><label class="piq-label" for="cmt">Comment <span class="mk-caption">(required for Reject and Return)</span></label>
+              <textarea class="piq-textarea" id="cmt" aria-describedby="cmt-h"></textarea>
+              <span class="piq-help mk-caption" id="cmt-h">Do not enter sensitive personal data such as health information.</span></div>
+            <span class="piq-help mk-caption" id="stepup-h"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg> Band D: Approve asks you to re-authenticate (password + MFA) unless you did so in the last 5 minutes.</span>
+            <div class="mk-actions"><button class="piq-btn piq-btn--primary" type="button" aria-describedby="stepup-h"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Approve</button>
+              <button class="piq-btn piq-btn--secondary" type="button">Return for clarification</button>
+              <button class="piq-btn piq-btn--danger" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-x"/></svg>Reject</button></div>
+            <div class="mk-note"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-plug"/></svg><span>After the last approval the requisition is handed to SAP via <b>Approved requisition handover (BAPI_PR_CREATE)</b> <span class="piq-badge piq-badge--warning">MOCK</span> · last run 30 Nov 2026, 13:02 UTC, success.</span></div>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="q-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="q-h">My approvals (5)</h2></div>
+          <div class="piq-card__body"><ul class="mk-plain"><li class="mk-attn"><a href="#" class="mk-strong" aria-current="page">PR-2026-04193</a><span class="mk-tabular mk-strong">€353,250</span><div class="mk-attn__meta"><span class="piq-badge piq-badge--brand">Band D</span><span>Controllable pitch propeller hub (+2 items)</span><span>· 5 d</span></div></li><li class="mk-attn"><a href="#" class="mk-strong">PR-2026-04196</a><span class="mk-tabular mk-strong">€17,860</span><div class="mk-attn__meta"><span class="piq-badge piq-badge--brand">Band B</span><span>Rotary actuator (+1 items)</span><span>· 5 d</span></div></li><li class="mk-attn"><a href="#" class="mk-strong">PR-2026-04201</a><span class="mk-tabular mk-strong">€24,950</span><div class="mk-attn__meta"><span class="piq-badge piq-badge--brand">Band B</span><span>Controllable pitch propeller hub (+4 items)</span><span>· 4 d</span></div></li><li class="mk-attn"><a href="#" class="mk-strong">PR-2026-04208</a><span class="mk-tabular mk-strong">€30,460</span><div class="mk-attn__meta"><span class="piq-badge piq-badge--brand">Band C</span><span>Controllable pitch propeller hub</span><span>· 3 d</span></div></li><li class="mk-attn"><a href="#" class="mk-strong">PR-2026-04217</a><span class="mk-tabular mk-strong">€36,460</span><div class="mk-attn__meta"><span class="piq-badge piq-badge--brand">Band C</span><span>Diesel generator set 1,200 kW</span><span>· 1 d</span></div></li></ul></div>
+        </section>
+      </aside>
+    </div>
+    <section class="mk-section" aria-labelledby="st-h"><h2 class="mk-h3" id="st-h">Screen states (specified in docs/design/screen-specs-product.md)</h2><div class="mk-states mk-sp-2"><div class="mk-state"><span class="mk-caption">Loading</span><div aria-busy="true" class="piq-stack piq-stack--tight"><span class="piq-skeleton piq-skeleton--text-lg"></span><span class="piq-skeleton"></span><span class="piq-skeleton piq-skeleton--block"></span></div></div><div class="mk-state"><span class="mk-caption">Error</span><div class="piq-alert piq-alert--danger" role="alert"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Requisition could not be loaded</strong><p class="mk-small">Try again. If it keeps failing, contact your administrator with correlation ID ⟨runtime value⟩.</p></div></div></div><div class="mk-state"><span class="mk-caption">Permission: requester view</span><div class="piq-stack piq-stack--tight"><button class="piq-btn piq-btn--primary" type="button" aria-disabled="true" aria-describedby="dis-own">Approve</button><span class="mk-disabled-reason" id="dis-own"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>You cannot approve your own requisition.</span></div></div><div class="mk-state"><span class="mk-caption">Permission: not assigned</span><div class="piq-stack piq-stack--tight"><button class="piq-btn piq-btn--primary" type="button" aria-disabled="true" aria-describedby="dis-role">Approve</button><span class="mk-disabled-reason" id="dis-role"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>Requires Finance controller — enabled for Sabine Reuter once level 2 is approved.</span></div></div></div></section>
+
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!doctype html>
+<!-- rev 2026-12-03b (frontend-lead): FE-2 caption v1.1.0; FE-3 hex codes and record IDs wrapped in bdi elements (bidi isolation). -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProcureIQ Design System - Living Style Guide (P1-003)</title>
+<!-- Design artifact (Phase 1). Strings are hard-coded here for review only; the product reads all strings from i18n catalogs (de/en).
+     Self-contained: no CDNs, fonts, images or network requests. URL hash options: #dark, #tenant, #dark-tenant -->
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<style>
+  /* Style-guide page layout only (token-based). */
+  .sg-header { position: sticky; top: 0; z-index: var(--piq-z-header); display: flex; align-items: center; gap: var(--piq-space-4); flex-wrap: wrap; padding: var(--piq-space-3) var(--piq-grid-margin); background: var(--piq-chrome-bg); color: var(--piq-chrome-fg); }
+  .sg-header :focus-visible { outline-color: var(--piq-focus-ring-chrome); }
+  .sg-header .piq-segmented { background: var(--piq-chrome-hover); }
+  .sg-header .piq-segmented button { color: var(--piq-chrome-fg-muted); }
+  .sg-header .piq-segmented button[aria-pressed="true"] { background: var(--piq-bg-surface); color: var(--piq-text-primary); }
+  .sg-main { padding: var(--piq-space-8) var(--piq-grid-margin) var(--piq-space-24); max-width: var(--piq-size-content-max); margin: 0 auto; display: flex; flex-direction: column; gap: var(--piq-space-16); }
+  .sg-section { display: flex; flex-direction: column; gap: var(--piq-space-5); scroll-margin-top: var(--piq-space-20); }
+  .sg-section > header { display: flex; flex-direction: column; gap: var(--piq-space-1); padding-bottom: var(--piq-space-3); border-bottom: var(--piq-border-hairline) solid var(--piq-border-default); }
+  .sg-toc { display: flex; flex-wrap: wrap; gap: var(--piq-space-2); }
+  .sg-sub { display: flex; flex-direction: column; gap: var(--piq-space-3); }
+  .sg-ramp { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: var(--piq-space-2); }
+  .sg-swatch { display: flex; flex-direction: column; border: var(--piq-border-hairline) solid var(--piq-border-default); border-radius: var(--piq-radius-md); overflow: hidden; background: var(--piq-bg-surface); font-size: var(--piq-type-caption-size); line-height: var(--piq-type-caption-line); }
+  .sg-swatch__chip { height: var(--piq-space-12); border-bottom: var(--piq-border-hairline) solid var(--piq-border-subtle); }
+  .sg-swatch__meta { padding: var(--piq-space-1-5) var(--piq-space-2); display: flex; flex-direction: column; }
+  .sg-swatch__meta code { background: none; padding: 0; font-size: var(--piq-type-caption-size); color: var(--piq-text-secondary); }
+  .sg-pair-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--piq-space-3); }
+  .sg-pair { padding: var(--piq-space-3) var(--piq-space-4); border-radius: var(--piq-radius-md); border: var(--piq-border-hairline) solid var(--piq-border-default); display: flex; flex-direction: column; gap: var(--piq-space-1); }
+  .sg-pair small { font-size: var(--piq-type-caption-size); font-variant-numeric: var(--piq-numeric-tabular); }
+  .sg-type-row { display: grid; grid-template-columns: 11rem 1fr; gap: var(--piq-space-4); align-items: baseline; padding: var(--piq-space-3) 0; border-bottom: var(--piq-border-hairline) solid var(--piq-border-subtle); }
+  .sg-demo-row { display: flex; flex-wrap: wrap; gap: var(--piq-space-3); align-items: center; }
+  .sg-label { width: 8rem; color: var(--piq-text-secondary); font-size: var(--piq-type-body-s-size); }
+  .sg-space-bar { height: var(--piq-space-3); background: var(--piq-action-primary-bg); border-radius: var(--piq-radius-xs); }
+  .sg-box { width: var(--piq-space-20); height: var(--piq-space-16); background: var(--piq-bg-surface); border: var(--piq-border-hairline) solid var(--piq-border-default); display: grid; place-items: center; font-size: var(--piq-type-caption-size); color: var(--piq-text-secondary); text-align: center; }
+  .sg-dv { display: flex; height: var(--piq-space-8); border-radius: var(--piq-radius-md); overflow: hidden; }
+  .sg-dv span { flex: 1; }
+  .sg-frame { border: var(--piq-border-hairline) solid var(--piq-border-default); border-radius: var(--piq-radius-lg); overflow: hidden; box-shadow: var(--piq-shadow-2); }
+  .sg-frame .piq-app { min-height: 26rem; }
+  .sg-frame .piq-topbar, .sg-frame .piq-sidenav { position: static; height: auto; }
+  .sg-frame .piq-sidenav { transform: none; box-shadow: none; }
+  /* static state previews (mirror the real :hover / :focus-visible rules) */
+  .sg-hover.piq-btn--primary { background: var(--piq-action-primary-bg-hover); }
+  .sg-hover.piq-btn--secondary { background: var(--piq-action-secondary-bg-hover); border-color: var(--piq-border-strong); }
+  .sg-hover.piq-btn--ghost { background: var(--piq-action-ghost-bg-hover); }
+  .sg-hover.piq-btn--danger { background: var(--piq-action-danger-bg-hover); }
+  .sg-active.piq-btn--primary { background: var(--piq-action-primary-bg-active); }
+  .sg-focus { outline: var(--piq-border-focus) solid var(--piq-focus-ring); outline-offset: var(--piq-border-focus-offset); }
+  .sg-focus-input { outline: var(--piq-border-focus) solid var(--piq-focus-ring); outline-offset: 0; border-color: var(--piq-focus-ring); }
+  .sg-logo-tile { display: grid; place-items: center; gap: var(--piq-space-3); padding: var(--piq-space-6); border-radius: var(--piq-radius-lg); border: var(--piq-border-hairline) solid var(--piq-border-default); min-height: 10rem; }
+  .sg-wordmark { font-family: var(--piq-font-display); font-size: var(--piq-type-heading-xl-size); font-weight: var(--piq-font-weight-semibold); letter-spacing: var(--piq-type-heading-xl-tracking); }
+  .sg-wordmark b { font-weight: var(--piq-font-weight-bold); color: var(--piq-text-brand); }
+  .sg-on-chrome .sg-wordmark b { color: var(--piq-chrome-fg-muted); }
+  @media (max-width: 639px) { .sg-type-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Original ProcureIQ logomark: a "P" (procure) whose counter holds an intelligence node, standing on an integration layer bar. -->
+    <symbol id="piq-logomark" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="12" style="fill: var(--logo-bg, #08222A)"/>
+      <path d="M16 36V12h10a8 8 0 0 1 0 16h-4" fill="none" style="stroke: var(--logo-fg, #CCE7EC)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="20" r="2.75" style="fill: var(--logo-node, #9797EE)"/>
+      <path d="M24 36h9" style="stroke: var(--logo-layer, #2E93A5)" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.75v.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.25"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4.5l8 6.5V20h-5.5v-5h-5v5H4z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.5l2 10.5h10.5l2-7.5H7"/><circle cx="9.5" cy="19" r="1.25"/><circle cx="17" cy="19" r="1.25"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3.5 20V10l5 3V10l5 3V5h4l1 15z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0zM12 16.5v4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5h12l2.5 8.5V19h-17z"/><path d="M3.5 13.5H9l1 2h4l1-2h5.5"/></symbol>
+  </defs>
+</svg>
+
+<a class="piq-skip-link" href="#main">Skip to content</a>
+
+<header class="sg-header">
+  <svg width="32" height="32" aria-hidden="true"><use href="#piq-logomark"/></svg>
+  <div>
+    <div class="piq-heading-m">ProcureIQ Design System</div>
+    <div class="piq-caption" style="color: var(--piq-chrome-fg-muted)">v1.1.0 &middot; Phase 1 &middot; P1-003 &middot; living style guide</div>
+  </div>
+  <span class="piq-spacer"></span>
+  <div class="piq-segmented" role="group" aria-label="Theme">
+    <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
+    <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+  </div>
+  <div class="piq-segmented" role="group" aria-label="Tenant brand">
+    <button type="button" data-set-tenant="" aria-pressed="true">ProcureIQ default</button>
+    <button type="button" data-set-tenant="nordic-marine" aria-pressed="false">Nordic Marine (white-label)</button>
+  </div>
+</header>
+
+<main id="main" class="sg-main" tabindex="-1">
+
+  <nav aria-label="Style guide sections" class="sg-toc">
+    <a class="piq-chip" href="#brand">Brand</a><a class="piq-chip" href="#colour">Colour</a><a class="piq-chip" href="#status">Status &amp; labels</a>
+    <a class="piq-chip" href="#dataviz">Data-viz</a><a class="piq-chip" href="#type">Typography</a><a class="piq-chip" href="#space">Spacing &amp; elevation</a>
+    <a class="piq-chip" href="#buttons">Buttons</a><a class="piq-chip" href="#forms">Forms</a><a class="piq-chip" href="#nav">Navigation</a>
+    <a class="piq-chip" href="#kpi">KPI &amp; cards</a><a class="piq-chip" href="#table">Table &amp; filters</a><a class="piq-chip" href="#feedback">Feedback</a>
+    <a class="piq-chip" href="#overlays">Overlays</a><a class="piq-chip" href="#shell">App shell</a>
+  </nav>
+
+  <!-- ============================== BRAND ============================== -->
+  <section class="sg-section" id="brand" aria-labelledby="h-brand">
+    <header><h2 class="piq-heading-xl" id="h-brand">Brand</h2><p class="piq-text-secondary">Logomark: a "P" whose counter carries the intelligence node, standing on the integration layer. Calm petrol, precise geometry, one indigo spark.</p></header>
+    <div class="piq-grid">
+      <div class="piq-col-4 sg-logo-tile" style="background: var(--piq-bg-surface)">
+        <div class="piq-row" style="gap: var(--piq-space-3)"><svg width="48" height="48" role="img" aria-label="ProcureIQ logomark"><use href="#piq-logomark"/></svg><span class="sg-wordmark">Procure<b>IQ</b></span></div>
+        <span class="piq-caption piq-text-secondary">Primary lock-up on surface</span>
+      </div>
+      <div class="piq-col-4 sg-logo-tile sg-on-chrome" style="background: var(--piq-chrome-bg); color: var(--piq-chrome-fg)">
+        <div class="piq-row" style="gap: var(--piq-space-3)"><svg width="48" height="48" aria-hidden="true" style="--logo-bg: var(--piq-chrome-hover)"><use href="#piq-logomark"/></svg><span class="sg-wordmark">Procure<b>IQ</b></span></div>
+        <span class="piq-caption" style="color: var(--piq-chrome-fg-muted)">On chrome (top bar)</span>
+      </div>
+      <div class="piq-col-4 sg-logo-tile" style="background: var(--piq-bg-surface); color: var(--piq-text-primary)">
+        <div class="piq-row" style="gap: var(--piq-space-3)"><svg width="48" height="48" aria-hidden="true" style="--logo-bg: transparent; --logo-fg: currentColor; --logo-node: currentColor; --logo-layer: currentColor"><use href="#piq-logomark"/></svg><span class="sg-wordmark" style="--piq-text-brand: currentColor">Procure<b>IQ</b></span></div>
+        <span class="piq-caption piq-text-secondary">Monochrome (print, fax, embossing)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== COLOUR ============================== -->
+  <section class="sg-section" id="colour" aria-labelledby="h-colour">
+    <header><h2 class="piq-heading-xl" id="h-colour">Colour</h2><p class="piq-text-secondary">Primitives are never used directly in components; components consume semantic tokens. Values shown are resolved live from CSS for the active theme and tenant.</p></header>
+    <div class="sg-sub"><h3 class="piq-heading-m">Primitive ramps</h3><div id="ramps" class="piq-stack"></div></div>
+    <div class="sg-sub"><h3 class="piq-heading-m">Semantic: surfaces, text, borders, actions</h3><div id="semantic" class="sg-ramp"></div></div>
+    <div class="sg-sub">
+      <h3 class="piq-heading-m">Contrast (computed live in this page, WCAG 2.x formula)</h3>
+      <p class="piq-body-s piq-text-secondary">Authoritative record: <code>evidence/phase-1/contrast-check.txt</code>. This panel recomputes against the active theme/tenant.</p>
+      <div id="pairs" class="sg-pair-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================== STATUS ============================== -->
+  <section class="sg-section" id="status" aria-labelledby="h-status">
+    <header><h2 class="piq-heading-xl" id="h-status">Status, capability labels &amp; demo marker</h2><p class="piq-text-secondary">Locked tokens: tenants cannot override them. Colour is always paired with a text label and a shape.</p></header>
+    <div class="sg-sub">
+      <h3 class="piq-heading-m">Capability status labels</h3>
+      <div class="sg-demo-row">
+        <span class="piq-capability piq-capability--live">Live</span>
+        <span class="piq-capability piq-capability--demo">Interactive demo</span>
+        <span class="piq-capability piq-capability--planned">Planned</span>
+        <span class="piq-capability piq-capability--future">Future</span>
+        <span class="piq-demo-marker"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data</span>
+        <span class="piq-badge piq-badge--warning">MOCK</span>
+      </div>
+      <div class="piq-demo-banner" style="border-radius: var(--piq-radius-md); border: var(--piq-border-hairline) solid var(--piq-demo-marker-border)">
+        <svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>
+        Demo data &middot; Nordic Marine Industries GmbH is a fictional tenant. All figures are synthetic.
+      </div>
+    </div>
+    <div class="sg-sub">
+      <h3 class="piq-heading-m">Agent status</h3>
+      <div class="sg-demo-row">
+        <span class="piq-agent-status piq-agent-status--working">Working</span>
+        <span class="piq-agent-status piq-agent-status--review">Review</span>
+        <span class="piq-agent-status piq-agent-status--blocked">Blocked</span>
+        <span class="piq-agent-status piq-agent-status--available">Available</span>
+        <span class="piq-agent-status piq-agent-status--meeting">Meeting</span>
+        <span class="piq-agent-status piq-agent-status--completed">Completed</span>
+        <span class="piq-agent-status piq-agent-status--failed">Failed</span>
+        <span class="piq-agent-status piq-agent-status--disconnected">Disconnected</span>
+        <span class="piq-agent-status piq-agent-status--unknown">Unknown</span>
+      </div>
+    </div>
+    <div class="sg-sub">
+      <h3 class="piq-heading-m">Status pills &amp; badges</h3>
+      <div class="sg-demo-row">
+        <span class="piq-status piq-status--success">Approved</span>
+        <span class="piq-status piq-status--warning">Pending approval</span>
+        <span class="piq-status piq-status--danger">Rejected</span>
+        <span class="piq-status piq-status--info">In transit</span>
+        <span class="piq-status">Draft</span>
+      </div>
+      <div class="sg-demo-row">
+        <span class="piq-badge piq-badge--success">On time</span><span class="piq-badge piq-badge--warning">At risk</span>
+        <span class="piq-badge piq-badge--danger">Overdue</span><span class="piq-badge piq-badge--info">New</span>
+        <span class="piq-badge piq-badge--brand">Preferred</span><span class="piq-badge">Neutral</span>
+        <span class="piq-badge piq-badge--solid piq-badge--success">OK</span><span class="piq-badge piq-badge--solid piq-badge--warning">Warn</span>
+        <span class="piq-badge piq-badge--solid piq-badge--danger">Critical</span><span class="piq-badge piq-badge--solid piq-badge--info">Info</span>
+        <span class="piq-badge piq-badge--count piq-badge--danger">12</span>
+      </div>
+      <div class="sg-demo-row">
+        <button type="button" class="piq-chip">Plant: Kiel</button>
+        <button type="button" class="piq-chip" aria-pressed="true"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Category: Steel plate</button>
+        <span class="piq-chip"><span class="piq-chip__key">Status:</span> Open<button type="button" class="piq-chip__remove" aria-label="Remove filter Status: Open"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== DATA-VIZ ============================== -->
+  <section class="sg-section" id="dataviz" aria-labelledby="h-dv">
+    <header><h2 class="piq-heading-xl" id="h-dv">Data-visualisation palettes</h2><p class="piq-text-secondary">Categorical (max 8, fixed order), sequential (petrol, low to high), diverging (copper below target, petrol above).</p></header>
+    <div class="sg-sub"><h3 class="piq-heading-s">Categorical</h3><div class="sg-dv" id="dv-cat" role="img" aria-label="Categorical palette: petrol, copper, fjord, moss, berry, ochre, sky, slate"></div>
+      <div class="piq-legend" id="dv-cat-legend"></div></div>
+    <div class="sg-sub"><h3 class="piq-heading-s">Sequential</h3><div class="sg-dv" id="dv-seq" role="img" aria-label="Sequential palette, 9 steps petrol"></div></div>
+    <div class="sg-sub"><h3 class="piq-heading-s">Diverging</h3><div class="sg-dv" id="dv-div" role="img" aria-label="Diverging palette, copper to neutral to petrol"></div></div>
+  </section>
+
+  <!-- ============================== TYPE ============================== -->
+  <section class="sg-section" id="type" aria-labelledby="h-type">
+    <header><h2 class="piq-heading-xl" id="h-type">Typography</h2><p class="piq-text-secondary">System stack led by Segoe UI Variable; no web fonts. Figures are tabular in tables and KPIs: <span class="piq-num">1.111.111,11 &euro;</span> / <span class="piq-num">8.888.888,88 &euro;</span></p></header>
+    <div>
+      <div class="sg-type-row"><code>display-xl 40/48</code><div class="piq-display-xl">Procurement, integrated.</div></div>
+      <div class="sg-type-row"><code>display 32/40</code><div class="piq-display">Spend under control</div></div>
+      <div class="sg-type-row"><code>heading-xl 24/32</code><div class="piq-heading-xl">Supplier performance &ndash; Q4 2026</div></div>
+      <div class="sg-type-row"><code>heading-l 20/28</code><div class="piq-heading-l">Purchase order <bdi>PO-2026-118 422</bdi></div></div>
+      <div class="sg-type-row"><code>heading-m 16/24</code><div class="piq-heading-m">Open requisitions</div></div>
+      <div class="sg-type-row"><code>heading-s 14/20</code><div class="piq-heading-s">Delivery terms</div></div>
+      <div class="sg-type-row"><code>body-l 16/24</code><div class="piq-body-l">Bestellanforderungen werden automatisch an den zust&auml;ndigen Eink&auml;ufer weitergeleitet.</div></div>
+      <div class="sg-type-row"><code>body 14/20</code><div class="piq-body">Requisitions are routed automatically to the responsible buyer based on category and plant.</div></div>
+      <div class="sg-type-row"><code>body-s 13/18</code><div class="piq-body-s">Last synchronised with SAP S/4HANA (MOCK adapter) 4 minutes ago.</div></div>
+      <div class="sg-type-row"><code>caption 12/16</code><div class="piq-caption">Updated 02.12.2026, 09:41 CET</div></div>
+      <div class="sg-type-row"><code>overline 11/16</code><div class="piq-overline">Spend under management</div></div>
+      <div class="sg-type-row"><code>kpi 28/32</code><div class="piq-kpi">&euro;312.4 M</div></div>
+      <div class="sg-type-row"><code>code 13/20</code><div class="piq-code"><bdi dir="ltr">tenant_id = "nordic-marine"</bdi></div></div>
+    </div>
+  </section>
+
+  <!-- ============================== SPACE ============================== -->
+  <section class="sg-section" id="space" aria-labelledby="h-space">
+    <header><h2 class="piq-heading-xl" id="h-space">Spacing, radius, elevation</h2></header>
+    <div class="sg-sub" id="space-scale"></div>
+    <div class="sg-demo-row" id="radius-scale"></div>
+    <div class="sg-demo-row" id="shadow-scale"></div>
+  </section>
+
+  <!-- ============================== BUTTONS ============================== -->
+  <section class="sg-section" id="buttons" aria-labelledby="h-btn">
+    <header><h2 class="piq-heading-xl" id="h-btn">Buttons</h2><p class="piq-text-secondary">One primary action per view. Danger only for destructive, confirmed actions. Hover / active / focus shown as static previews.</p></header>
+    <div class="piq-stack">
+      <div class="sg-demo-row"><span class="sg-label">Primary</span>
+        <button class="piq-btn piq-btn--primary" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-plus"/></svg>New requisition</button>
+        <button class="piq-btn piq-btn--primary sg-hover" type="button">Hover</button>
+        <button class="piq-btn piq-btn--primary sg-active" type="button">Active</button>
+        <button class="piq-btn piq-btn--primary sg-focus" type="button">Focus</button>
+        <button class="piq-btn piq-btn--primary" type="button" data-state="loading" aria-busy="true">Saving&hellip;</button>
+        <button class="piq-btn piq-btn--primary" type="button" disabled>Disabled</button></div>
+      <div class="sg-demo-row"><span class="sg-label">Secondary</span>
+        <button class="piq-btn piq-btn--secondary" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+        <button class="piq-btn piq-btn--secondary sg-hover" type="button">Hover</button>
+        <button class="piq-btn piq-btn--secondary sg-focus" type="button">Focus</button>
+        <button class="piq-btn piq-btn--secondary" type="button" disabled>Disabled</button></div>
+      <div class="sg-demo-row"><span class="sg-label">Ghost</span>
+        <button class="piq-btn piq-btn--ghost" type="button">View details</button>
+        <button class="piq-btn piq-btn--ghost sg-hover" type="button">Hover</button>
+        <button class="piq-btn piq-btn--ghost sg-focus" type="button">Focus</button>
+        <button class="piq-btn piq-btn--ghost" type="button" disabled>Disabled</button></div>
+      <div class="sg-demo-row"><span class="sg-label">Danger</span>
+        <button class="piq-btn piq-btn--danger" type="button">Cancel PO</button>
+        <button class="piq-btn piq-btn--danger sg-hover" type="button">Hover</button>
+        <button class="piq-btn piq-btn--danger sg-focus" type="button">Focus</button>
+        <button class="piq-btn piq-btn--danger" type="button" disabled>Disabled</button></div>
+      <div class="sg-demo-row"><span class="sg-label">Sizes</span>
+        <button class="piq-btn piq-btn--primary piq-btn--sm" type="button">Small 28</button>
+        <button class="piq-btn piq-btn--primary" type="button">Medium 36</button>
+        <button class="piq-btn piq-btn--primary piq-btn--lg" type="button">Large 44</button>
+        <button class="piq-btn piq-btn--secondary piq-btn--icon" type="button" aria-label="Filter"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-filter"/></svg></button>
+        <span class="piq-btn-group" role="group" aria-label="Period"><button class="piq-btn piq-btn--secondary" type="button" aria-pressed="true">Month</button><button class="piq-btn piq-btn--secondary" type="button" aria-pressed="false">Quarter</button><button class="piq-btn piq-btn--secondary" type="button" aria-pressed="false">Year</button></span></div>
+    </div>
+  </section>
+
+  <!-- ============================== FORMS ============================== -->
+  <section class="sg-section" id="forms" aria-labelledby="h-forms">
+    <header><h2 class="piq-heading-xl" id="h-forms">Form controls</h2><p class="piq-text-secondary">Labels always visible above the field; help text below; errors state what to do.</p></header>
+    <div class="piq-grid">
+      <div class="piq-col-4 piq-field"><label class="piq-label" for="f1">Supplier</label><input class="piq-input" id="f1" placeholder="Search by name or ID" aria-describedby="f1h"><span class="piq-help" id="f1h">Default</span></div>
+      <div class="piq-col-4 piq-field"><label class="piq-label" for="f2">Cost centre</label><input class="piq-input sg-focus-input" id="f2" value="KI-4100 Hull assembly"><span class="piq-help">Focus (static preview)</span></div>
+      <div class="piq-col-4 piq-field"><label class="piq-label" for="f3">Quantity<span class="piq-label__required" aria-hidden="true">*</span></label><input class="piq-input piq-input--num" id="f3" value="-4" aria-invalid="true" aria-describedby="f3e" required><span class="piq-error-text" id="f3e"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-alert"/></svg>Enter a quantity of 1 or more.</span></div>
+      <div class="piq-col-4 piq-field"><label class="piq-label" for="f4">Unit price</label><div class="piq-input-group"><span class="piq-input-group__addon">EUR</span><input class="piq-input piq-input--num" id="f4" value="1.284,50"></div></div>
+      <div class="piq-col-4 piq-field"><label class="piq-label" for="f5">Plant</label><select class="piq-select" id="f5"><option>Kiel (DE-KI)</option><option>Rostock (DE-RO)</option><option>Gda&#324;sk (PL-GD)</option></select></div>
+      <div class="piq-col-4 piq-field"><label class="piq-label" for="f6">Contract ID <span class="piq-label__optional">(read-only)</span></label><input class="piq-input" id="f6" value="CTR-2025-0917" readonly></div>
+      <div class="piq-col-4 piq-field"><label class="piq-label" for="f7">Approver</label><input class="piq-input" id="f7" value="Auto-assigned" disabled></div>
+      <div class="piq-col-8 piq-field"><label class="piq-label" for="f8">Justification</label><textarea class="piq-textarea" id="f8">Replacement of corroded ballast valves on hull NB-562 before sea trials.</textarea></div>
+      <div class="piq-col-12 sg-demo-row">
+        <label class="piq-check"><input type="checkbox" checked> Preferred suppliers only</label>
+        <label class="piq-check"><input type="checkbox"> Include framework contracts</label>
+        <label class="piq-radio"><input type="radio" name="r" checked> Net</label>
+        <label class="piq-radio"><input type="radio" name="r"> Gross</label>
+        <label class="piq-switch"><input type="checkbox" role="switch" checked> Notify buyer</label>
+        <label class="piq-switch"><input type="checkbox" role="switch"> Auto-approve below threshold</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== NAV ============================== -->
+  <section class="sg-section" id="nav" aria-labelledby="h-nav">
+    <header><h2 class="piq-heading-xl" id="h-nav">Navigation</h2></header>
+    <nav class="piq-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#nav">Sourcing</a></li><li><a href="#nav">Suppliers</a></li><li><span aria-current="page">Baltic Steel Works S.A.</span></li></ol></nav>
+    <div class="piq-tabs" role="tablist" aria-label="Supplier detail">
+      <button class="piq-tab" role="tab" aria-selected="true" type="button">Overview</button>
+      <button class="piq-tab" role="tab" aria-selected="false" type="button" tabindex="-1">Contracts <span class="piq-badge piq-badge--count">4</span></button>
+      <button class="piq-tab" role="tab" aria-selected="false" type="button" tabindex="-1">Performance</button>
+      <button class="piq-tab" role="tab" aria-selected="false" type="button" tabindex="-1">Risk</button>
+      <button class="piq-tab" role="tab" aria-selected="false" type="button" tabindex="-1" disabled>Audit log</button>
+    </div>
+    <div class="piq-segmented" role="group" aria-label="Density"><button type="button" aria-pressed="false">Comfortable</button><button type="button" aria-pressed="true">Default</button><button type="button" aria-pressed="false">Dense</button></div>
+  </section>
+
+  <!-- ============================== KPI ============================== -->
+  <section class="sg-section" id="kpi" aria-labelledby="h-kpi">
+    <header><h2 class="piq-heading-xl" id="h-kpi">KPI tiles &amp; cards</h2><p class="piq-text-secondary">Synthetic values for the fictional tenant Nordic Marine Industries GmbH. <span class="piq-demo-marker">Demo data</span></p></header>
+    <div class="piq-grid">
+      <div class="piq-col-3 piq-kpi-tile"><div class="piq-kpi-tile__label">Spend under management</div><div class="piq-kpi-tile__value">&euro;312.4<span class="piq-kpi-tile__unit">M</span></div><div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--positive">4.1 pp</span> vs. Q3 &middot; 65.1 % of total spend</div></div>
+      <div class="piq-col-3 piq-kpi-tile"><div class="piq-kpi-tile__label">PO cycle time</div><div class="piq-kpi-tile__value">4.2<span class="piq-kpi-tile__unit">days</span></div><div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--positive">0.8 d faster</span> target 5.0</div></div>
+      <div class="piq-col-3 piq-kpi-tile"><div class="piq-kpi-tile__label">Supplier on-time delivery</div><div class="piq-kpi-tile__value">91.3<span class="piq-kpi-tile__unit">%</span></div><div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--negative">1.6 pp</span> target 95 %</div><div class="piq-progress piq-progress--warning" role="progressbar" aria-label="On-time delivery vs target" aria-valuenow="91.3" aria-valuemin="0" aria-valuemax="100"><div class="piq-progress__bar" style="width: 91.3%"></div></div></div>
+      <div class="piq-col-3 piq-kpi-tile"><div class="piq-kpi-tile__label">Realised savings YTD <span class="piq-capability piq-capability--demo">Interactive demo</span></div><div class="piq-kpi-tile__value">&euro;6.8<span class="piq-kpi-tile__unit">M</span></div><div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--neutral">on plan</span> plan &euro;6.7 M</div></div>
+      <article class="piq-col-6 piq-card">
+        <div class="piq-card__header"><h3 class="piq-card__title">Spend by plant</h3><span class="piq-spacer"></span><span class="piq-capability piq-capability--live">Live</span></div>
+        <div class="piq-card__body piq-stack">
+          <svg viewBox="0 0 320 120" role="img" aria-labelledby="ch1t" style="width: 100%; height: auto; max-height: 12rem">
+            <title id="ch1t">Bar chart: spend by plant, Kiel 148.2 M EUR, Rostock 97.6 M EUR, Gdansk 66.6 M EUR (synthetic)</title>
+            <g style="stroke: var(--piq-dv-gridline)"><line x1="70" y1="10" x2="70" y2="110"/><line x1="160" y1="10" x2="160" y2="110"/><line x1="250" y1="10" x2="250" y2="110"/></g>
+            <g style="fill: var(--piq-dv-cat-petrol)"><rect x="70" y="16" width="200" height="20" rx="3"/><rect x="70" y="50" width="132" height="20" rx="3"/><rect x="70" y="84" width="90" height="20" rx="3"/></g>
+            <g font-size="11" style="fill: var(--piq-dv-label); font-family: var(--piq-font-sans)"><text x="62" y="30" text-anchor="end">Kiel</text><text x="62" y="64" text-anchor="end">Rostock</text><text x="62" y="98" text-anchor="end">Gda&#324;sk</text></g>
+            <g font-size="11" font-weight="600" style="fill: var(--piq-text-primary); font-family: var(--piq-font-sans); font-variant-numeric: tabular-nums"><text x="276" y="30">148.2</text><text x="208" y="64">97.6</text><text x="166" y="98">66.6</text></g>
+          </svg>
+          <p class="piq-caption piq-text-secondary">EUR million, FY 2026 YTD. Values labelled directly; colour not required to read the chart.</p>
+        </div>
+      </article>
+      <article class="piq-col-6 piq-card">
+        <div class="piq-card__header"><h3 class="piq-card__title">Category mix</h3><span class="piq-spacer"></span><span class="piq-capability piq-capability--planned">Planned</span></div>
+        <div class="piq-card__body piq-stack">
+          <div class="sg-dv" role="img" aria-label="Stacked bar: steel plate 34 percent, propulsion 22 percent, electrical 18 percent, outfitting 15 percent, services 11 percent">
+            <span style="flex: 34; background: var(--piq-dv-cat-1)"></span><span style="flex: 22; background: var(--piq-dv-cat-2)"></span><span style="flex: 18; background: var(--piq-dv-cat-3)"></span><span style="flex: 15; background: var(--piq-dv-cat-4)"></span><span style="flex: 11; background: var(--piq-dv-cat-5)"></span>
+          </div>
+          <div class="piq-legend"><span class="piq-legend__item"><span class="piq-legend__swatch" style="background: var(--piq-dv-cat-1)"></span>Steel plate 34 %</span><span class="piq-legend__item"><span class="piq-legend__swatch" style="background: var(--piq-dv-cat-2)"></span>Propulsion 22 %</span><span class="piq-legend__item"><span class="piq-legend__swatch" style="background: var(--piq-dv-cat-3)"></span>Electrical 18 %</span><span class="piq-legend__item"><span class="piq-legend__swatch" style="background: var(--piq-dv-cat-4)"></span>Outfitting 15 %</span><span class="piq-legend__item"><span class="piq-legend__swatch" style="background: var(--piq-dv-cat-5)"></span>Services 11 %</span></div>
+        </div>
+        <div class="piq-card__footer"><button class="piq-btn piq-btn--ghost piq-btn--sm" type="button">Open analysis</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== TABLE ============================== -->
+  <section class="sg-section" id="table" aria-labelledby="h-table">
+    <header><h2 class="piq-heading-xl" id="h-table">Filters bar &amp; data table</h2><p class="piq-text-secondary">Sticky header, sortable columns (aria-sort), row selection with bulk toolbar, right-aligned tabular numbers, dense variant.</p></header>
+    <div class="piq-filters" role="search" aria-label="Filter purchase orders">
+      <div class="piq-filters__search"><label class="piq-sr-only" for="q">Search purchase orders</label><input class="piq-input piq-input--sm" id="q" placeholder="Search PO, supplier, material&hellip;"></div>
+      <label class="piq-sr-only" for="fp">Plant</label><select class="piq-select piq-select--sm" id="fp" style="width: auto"><option>All plants</option><option>Kiel</option></select>
+      <label class="piq-sr-only" for="fs">Status</label><select class="piq-select piq-select--sm" id="fs" style="width: auto"><option>Any status</option></select>
+      <button class="piq-btn piq-btn--secondary piq-btn--sm" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-filter"/></svg>More filters</button>
+      <span class="piq-filters__result" aria-live="polite">1,284 results</span>
+      <div class="piq-filters__active">
+        <span class="piq-chip"><span class="piq-chip__key">Plant:</span> Kiel<button type="button" class="piq-chip__remove" aria-label="Remove filter Plant: Kiel"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+        <span class="piq-chip"><span class="piq-chip__key">Value:</span> &ge; &euro;50,000<button type="button" class="piq-chip__remove" aria-label="Remove filter Value at least 50,000 EUR"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+        <button class="piq-btn piq-btn--ghost piq-btn--sm" type="button">Clear all</button>
+      </div>
+    </div>
+    <div class="piq-table-wrap piq-table-wrap--scroll">
+      <div class="piq-table-toolbar" role="region" aria-label="Bulk actions"><span>2 selected</span><button class="piq-btn piq-btn--secondary piq-btn--sm" type="button">Approve</button><button class="piq-btn piq-btn--ghost piq-btn--sm" type="button">Export</button></div>
+      <table class="piq-table piq-table--dense">
+        <caption class="piq-sr-only">Purchase orders, Nordic Marine Industries (synthetic demo data)</caption>
+        <thead><tr>
+          <th scope="col" class="piq-table__select"><label class="piq-check"><input type="checkbox" aria-label="Select all rows on page"></label></th>
+          <th scope="col" aria-sort="none"><button class="piq-sort" type="button">PO number</button></th>
+          <th scope="col" aria-sort="none"><button class="piq-sort" type="button">Supplier</button></th>
+          <th scope="col">Plant</th>
+          <th scope="col" class="piq-num" aria-sort="descending"><button class="piq-sort" type="button">Value (EUR)</button></th>
+          <th scope="col" aria-sort="none"><button class="piq-sort" type="button">Due</button></th>
+          <th scope="col">Status</th>
+        </tr></thead>
+        <tbody>
+          <tr aria-selected="true"><td><label class="piq-check"><input type="checkbox" checked aria-label="Select PO-2026-118422"></label></td><td><a href="#table"><bdi>PO-2026-118422</bdi></a></td><td>Baltic Steel Works S.A.</td><td>Gda&#324;sk</td><td class="piq-num">1,482,300.00</td><td class="piq-tabular">14.01.2027</td><td><span class="piq-status piq-status--warning">Pending approval</span></td></tr>
+          <tr aria-selected="true"><td><label class="piq-check"><input type="checkbox" checked aria-label="Select PO-2026-118407"></label></td><td><a href="#table"><bdi>PO-2026-118407</bdi></a></td><td>Kieler Antriebstechnik GmbH</td><td>Kiel</td><td class="piq-num">864,120.50</td><td class="piq-tabular">22.12.2026</td><td><span class="piq-status piq-status--warning">Pending approval</span></td></tr>
+          <tr><td><label class="piq-check"><input type="checkbox" aria-label="Select PO-2026-118391"></label></td><td><a href="#table"><bdi>PO-2026-118391</bdi></a></td><td>Nordkabel Elektro AG</td><td>Rostock</td><td class="piq-num">412,980.00</td><td class="piq-tabular">09.12.2026</td><td><span class="piq-status piq-status--info">In transit</span></td></tr>
+          <tr><td><label class="piq-check"><input type="checkbox" aria-label="Select PO-2026-118360"></label></td><td><a href="#table"><bdi>PO-2026-118360</bdi></a></td><td>Hanse Ventil &amp; Armaturen GmbH</td><td>Kiel</td><td class="piq-num">96,450.00</td><td class="piq-tabular">28.11.2026</td><td><span class="piq-status piq-status--danger">Overdue</span></td></tr>
+          <tr><td><label class="piq-check"><input type="checkbox" aria-label="Select PO-2026-118344"></label></td><td><a href="#table"><bdi>PO-2026-118344</bdi></a></td><td>Pomorskie Coatings Sp. z o.o.</td><td>Gda&#324;sk</td><td class="piq-num">71,205.75</td><td class="piq-tabular">05.12.2026</td><td><span class="piq-status piq-status--success">Delivered</span></td></tr>
+          <tr><td><label class="piq-check"><input type="checkbox" aria-label="Select PO-2026-118330"></label></td><td><a href="#table"><bdi>PO-2026-118330</bdi></a></td><td>Wismar Marine Outfitters KG</td><td>Rostock</td><td class="piq-num">58,900.00</td><td class="piq-tabular">17.12.2026</td><td><span class="piq-status">Draft</span></td></tr>
+        </tbody>
+      </table>
+      <div class="piq-pagination"><span>1&ndash;6 of 1,284</span><button class="piq-btn piq-btn--ghost piq-btn--sm" type="button" disabled>Previous</button><button class="piq-btn piq-btn--ghost piq-btn--sm" type="button">Next</button></div>
+    </div>
+  </section>
+
+  <!-- ============================== FEEDBACK ============================== -->
+  <section class="sg-section" id="feedback" aria-labelledby="h-fb">
+    <header><h2 class="piq-heading-xl" id="h-fb">Feedback</h2></header>
+    <div class="piq-grid">
+      <div class="piq-col-6 piq-stack piq-stack--tight">
+        <div class="piq-alert" role="status"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-info"/></svg><div><strong>ERP sync scheduled.</strong> Next run 10:00 CET via MOCK adapter.</div></div>
+        <div class="piq-alert piq-alert--success" role="status"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Supplier onboarded.</strong> Baltic Steel Works S.A. is now active.</div></div>
+        <div class="piq-alert piq-alert--warning" role="status"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Certificate expires in 21 days.</strong> ISO 9001 for Nordkabel Elektro AG.</div></div>
+        <div class="piq-alert piq-alert--danger" role="alert"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Integration failed.</strong> 3 invoices could not be matched. Review exceptions.</div></div>
+      </div>
+      <div class="piq-col-6 piq-stack piq-stack--tight">
+        <div class="piq-toast piq-toast--success" role="status"><svg class="piq-icon" aria-hidden="true" style="color: var(--piq-status-success-fg)"><use href="#i-check"/></svg><div><div class="piq-toast__title">PO-2026-118422 approved</div><div class="piq-toast__body">Sent to supplier portal.</div></div><button class="piq-btn piq-btn--ghost piq-btn--icon piq-btn--sm" type="button" aria-label="Dismiss notification"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="piq-toast piq-toast--danger" role="alert"><svg class="piq-icon" aria-hidden="true" style="color: var(--piq-status-danger-fg)"><use href="#i-alert"/></svg><div><div class="piq-toast__title">Export failed</div><div class="piq-toast__body">The file exceeded 50,000 rows. Narrow the filter and retry.</div></div><button class="piq-btn piq-btn--ghost piq-btn--icon piq-btn--sm" type="button" aria-label="Dismiss notification"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div><div class="piq-progress-label"><span>Invoice matching</span><span>68 %</span></div><div class="piq-progress" role="progressbar" aria-label="Invoice matching" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="piq-progress__bar" style="width: 68%"></div></div></div>
+        <div><div class="piq-progress-label"><span>Importing supplier master data</span><span>indeterminate</span></div><div class="piq-progress piq-progress--indeterminate" role="progressbar" aria-label="Importing supplier master data"><div class="piq-progress__bar"></div></div></div>
+        <div class="piq-row"><span class="piq-spinner" role="status" aria-label="Loading"></span>
+          <span class="piq-tooltip-host"><button class="piq-btn piq-btn--secondary piq-btn--sm" type="button" aria-describedby="tt1">Tooltip host</button><span class="piq-tooltip" role="tooltip" id="tt1" data-state="open">Maverick spend = spend outside contracts</span></span></div>
+      </div>
+      <div class="piq-col-6 piq-card"><div class="piq-card__body piq-stack piq-stack--tight" aria-busy="true" aria-label="Loading supplier card">
+        <div class="piq-row"><span class="piq-skeleton piq-skeleton--circle"></span><span class="piq-skeleton piq-skeleton--text-lg" style="flex: 1"></span></div>
+        <span class="piq-skeleton" style="width: 90%"></span><span class="piq-skeleton" style="width: 75%"></span><span class="piq-skeleton piq-skeleton--block"></span>
+      </div></div>
+      <div class="piq-col-6 piq-card"><div class="piq-empty">
+        <svg class="piq-empty__art" viewBox="0 0 96 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 52 48 70l36-18L48 34z" opacity=".35"/><path d="M12 40 48 58l36-18L48 22z" opacity=".6"/><path d="M12 28 48 46l36-18L48 10z"/><circle cx="48" cy="28" r="4" fill="currentColor"/></svg>
+        <h3 class="piq-empty__title">No contracts yet</h3>
+        <p class="piq-empty__text">Upload a framework contract or connect your contract repository to see it here.</p>
+        <div class="piq-row"><button class="piq-btn piq-btn--primary piq-btn--sm" type="button">Upload contract</button><button class="piq-btn piq-btn--ghost piq-btn--sm" type="button">Connect repository</button></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============================== OVERLAYS ============================== -->
+  <section class="sg-section" id="overlays" aria-labelledby="h-ov">
+    <header><h2 class="piq-heading-xl" id="h-ov">Modal, drawer, avatars</h2><p class="piq-text-secondary">Rendered inline for review. In product: focus trapped, Esc closes, focus returns to the invoker.</p></header>
+    <div class="piq-grid">
+      <div class="piq-col-6"><div class="piq-modal piq-modal--inline" role="dialog" aria-modal="false" aria-labelledby="m1">
+        <div class="piq-modal__header"><h3 class="piq-modal__title" id="m1">Cancel purchase order?</h3><button class="piq-btn piq-btn--ghost piq-btn--icon piq-btn--sm" type="button" aria-label="Close dialog"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="piq-modal__body"><bdi>PO-2026-118360</bdi> (&euro;96,450.00) will be cancelled and the supplier notified. This action is recorded in the audit log and cannot be undone.</div>
+        <div class="piq-modal__footer"><button class="piq-btn piq-btn--secondary" type="button">Keep order</button><button class="piq-btn piq-btn--danger" type="button">Cancel order</button></div>
+      </div></div>
+      <div class="piq-col-6"><aside class="piq-drawer piq-drawer--inline" aria-labelledby="d1">
+        <div class="piq-drawer__header"><div class="piq-stack piq-stack--tight" style="flex: 1"><span class="piq-overline">Supplier</span><h3 class="piq-drawer__title" id="d1">Baltic Steel Works S.A.</h3></div><button class="piq-btn piq-btn--ghost piq-btn--icon piq-btn--sm" type="button" aria-label="Close panel"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="piq-drawer__body piq-stack piq-stack--tight"><div class="piq-row"><span class="piq-status piq-status--success">Active</span><span class="piq-badge piq-badge--brand">Preferred</span><span class="piq-demo-marker">Demo data</span></div><p>Steel plate and profiles, Gda&#324;sk. OTD 94.8 %, 12 open POs, risk score 22 / 100 (low).</p></div>
+        <div class="piq-drawer__footer"><button class="piq-btn piq-btn--secondary" type="button">Open profile</button><button class="piq-btn piq-btn--primary" type="button">Create PO</button></div>
+      </aside></div>
+      <div class="piq-col-12 sg-demo-row">
+        <span class="piq-avatar piq-avatar--sm" aria-label="Lena Hansen">LH</span>
+        <span class="piq-avatar" aria-label="Marek Nowak">MN<span class="piq-avatar__presence piq-avatar__presence--working" aria-hidden="true"></span></span>
+        <span class="piq-avatar piq-avatar--lg" aria-label="Jonas Petersen">JP</span>
+        <span class="piq-avatar piq-avatar--agent" aria-label="Agent VHQ-010 Hue">Hu<span class="piq-avatar__presence" aria-hidden="true"></span></span>
+        <span class="piq-avatar-stack" aria-label="3 approvers"><span class="piq-avatar piq-avatar--sm">LH</span><span class="piq-avatar piq-avatar--sm">MN</span><span class="piq-avatar piq-avatar--sm">+1</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SHELL ============================== -->
+  <section class="sg-section" id="shell" aria-labelledby="h-shell">
+    <header><h2 class="piq-heading-xl" id="h-shell">App shell (top bar, side nav, page header)</h2></header>
+    <div class="sg-frame">
+      <div class="piq-demo-banner"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data &middot; fictional tenant, synthetic figures</div>
+      <div class="piq-app">
+        <div class="piq-topbar">
+          <a class="piq-topbar__brand" href="#shell"><svg width="28" height="28" aria-hidden="true" style="--logo-bg: var(--piq-chrome-hover)"><use href="#piq-logomark"/></svg>ProcureIQ</a>
+          <span class="piq-topbar__tenant">Nordic Marine Industries GmbH</span>
+          <span class="piq-spacer"></span>
+          <div class="piq-topbar__search"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-search"/></svg><label class="piq-sr-only" for="gs">Search</label><input id="gs" placeholder="Search suppliers, POs, contracts (Ctrl+K)"></div>
+          <button class="piq-topbar__icon-btn" type="button" aria-label="Notifications, 3 unread"><svg class="piq-icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+          <span class="piq-avatar piq-avatar--sm" aria-label="Signed in as Lena Hansen">LH</span>
+        </div>
+        <nav class="piq-sidenav" aria-label="Main">
+          <a class="piq-sidenav__item" href="#shell"><svg class="piq-icon" aria-hidden="true"><use href="#i-home"/></svg><span class="piq-sidenav__label">Overview</span></a>
+          <div class="piq-sidenav__section piq-overline">Procure</div>
+          <a class="piq-sidenav__item" href="#shell" aria-current="page"><svg class="piq-icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="piq-sidenav__label">Purchase orders</span><span class="piq-sidenav__count">12</span></a>
+          <a class="piq-sidenav__item" href="#shell"><svg class="piq-icon" aria-hidden="true"><use href="#i-factory"/></svg><span class="piq-sidenav__label">Suppliers</span></a>
+          <a class="piq-sidenav__item" href="#shell"><svg class="piq-icon" aria-hidden="true"><use href="#i-inbox"/></svg><span class="piq-sidenav__label">Requisitions</span><span class="piq-sidenav__count">5</span></a>
+          <div class="piq-sidenav__section piq-overline">Insight</div>
+          <a class="piq-sidenav__item" href="#shell"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Spend analytics</span></a>
+          <a class="piq-sidenav__item" href="#shell"><svg class="piq-icon" aria-hidden="true"><use href="#i-plug"/></svg><span class="piq-sidenav__label">Integrations</span></a>
+          <a class="piq-sidenav__item" href="#shell"><svg class="piq-icon" aria-hidden="true"><use href="#i-settings"/></svg><span class="piq-sidenav__label">Settings</span></a>
+        </nav>
+        <div class="piq-app__main">
+          <nav class="piq-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#shell">Procure</a></li><li><span aria-current="page">Purchase orders</span></li></ol></nav>
+          <div class="piq-page-header" style="margin-top: var(--piq-space-2)">
+            <div class="piq-page-header__text"><h3 class="piq-page-header__title">Purchase orders <span class="piq-capability piq-capability--demo">Interactive demo</span></h3><p class="piq-page-header__subtitle">1,284 orders &middot; &euro;48.6 M open value</p></div>
+            <div class="piq-page-header__actions"><button class="piq-btn piq-btn--secondary" type="button">Export</button><button class="piq-btn piq-btn--primary" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-plus"/></svg>New PO</button></div>
+          </div>
+          <div class="piq-grid"><div class="piq-col-4 piq-kpi-tile"><div class="piq-kpi-tile__label">Awaiting approval</div><div class="piq-kpi-tile__value">37</div></div><div class="piq-col-4 piq-kpi-tile"><div class="piq-kpi-tile__label">Overdue</div><div class="piq-kpi-tile__value">9</div></div><div class="piq-col-4 piq-kpi-tile"><div class="piq-kpi-tile__label">Delivered this week</div><div class="piq-kpi-tile__value">142</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    document.querySelectorAll("[data-set-theme]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setTheme === t)); });
+    render();
+  }
+  function setTenant(t) {
+    if (t) { root.setAttribute("data-tenant", t); } else { root.removeAttribute("data-tenant"); }
+    document.querySelectorAll("[data-set-tenant]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setTenant === t)); });
+    render();
+  }
+  document.querySelectorAll("[data-set-theme]").forEach(function (b) { b.addEventListener("click", function () { setTheme(b.dataset.setTheme); }); });
+  document.querySelectorAll("[data-set-tenant]").forEach(function (b) { b.addEventListener("click", function () { setTenant(b.dataset.setTenant); }); });
+
+  // Resolve a custom property to #RRGGBB via a probe element (handles var() chains).
+  var probe = document.createElement("span");
+  probe.style.display = "none";
+  document.body.appendChild(probe);
+  function hex(token) {
+    probe.style.color = "var(" + token + ")";
+    var m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g);
+    if (!m) return "";
+    return "#" + m.slice(0, 3).map(function (n) { return ("0" + Math.round(+n).toString(16)).slice(-2); }).join("").toUpperCase();
+  }
+  function lum(h) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function swatch(token, label) {
+    var s = el("div", "sg-swatch");
+    var chip = el("div", "sg-swatch__chip"); chip.style.background = "var(" + token + ")";
+    s.appendChild(chip);
+    s.appendChild(el("div", "sg-swatch__meta", "<strong>" + label + "</strong><code><bdi dir=\"ltr\">" + hex(token) + "</bdi></code>"));
+    return s;
+  }
+
+  var RAMPS = {
+    neutral: ["0", "25", "50", "100", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950", "1000"],
+    petrol: ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"],
+    fjord: ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"],
+    green: ["50", "100", "300", "400", "500", "600", "700", "800", "900"],
+    amber: ["50", "100", "300", "400", "500", "600", "700", "800", "900"],
+    red: ["50", "100", "300", "400", "500", "600", "700", "800", "900"],
+    blue: ["50", "100", "300", "400", "500", "600", "700", "800", "900"],
+    purple: ["50", "100", "300", "400", "500", "600", "700", "800", "900"]
+  };
+  var SEMANTIC = ["bg-canvas", "bg-surface", "bg-surface-raised", "bg-subtle", "bg-selected", "bg-inverse", "text-primary", "text-secondary",
+    "text-tertiary", "text-disabled", "text-link", "border-default", "border-strong", "border-input", "action-primary-bg",
+    "action-primary-bg-hover", "action-danger-bg", "focus-ring", "chrome-bg", "brand-accent"];
+  var PAIRS = [
+    ["text-primary", "bg-surface"], ["text-secondary", "bg-surface"], ["text-tertiary", "bg-canvas"], ["text-tertiary", "bg-subtle"],
+    ["text-link", "bg-surface"], ["text-link", "bg-selected"], ["action-primary-fg", "action-primary-bg"], ["action-primary-fg", "action-primary-bg-hover"],
+    ["action-danger-fg", "action-danger-bg"], ["chrome-fg", "chrome-bg"], ["chrome-fg-muted", "chrome-bg"], ["status-success-fg", "status-success-bg"],
+    ["status-warning-fg", "status-warning-bg"], ["status-danger-fg", "status-danger-bg"], ["status-info-fg", "status-info-bg"],
+    ["capability-live-fg", "capability-live-bg"], ["capability-demo-fg", "capability-demo-bg"], ["demo-marker-fg", "demo-marker-stripe"],
+    ["border-input", "bg-surface", 3], ["focus-ring", "bg-surface", 3], ["focus-ring-chrome", "chrome-bg", 3]
+  ];
+  var DV = ["petrol", "copper", "fjord", "moss", "berry", "ochre", "sky", "slate"];
+  var DIV = ["n4", "n3", "n2", "n1", "0", "p1", "p2", "p3", "p4"];
+
+  function render() {
+    var ramps = document.getElementById("ramps"); ramps.innerHTML = "";
+    Object.keys(RAMPS).forEach(function (g) {
+      var wrap = el("div", "piq-stack piq-stack--tight");
+      wrap.appendChild(el("div", "piq-overline", g));
+      var row = el("div", "sg-ramp");
+      RAMPS[g].forEach(function (k) { row.appendChild(swatch("--piq-color-" + g + "-" + k, g + " " + k)); });
+      wrap.appendChild(row); ramps.appendChild(wrap);
+    });
+    var sem = document.getElementById("semantic"); sem.innerHTML = "";
+    SEMANTIC.forEach(function (t) { sem.appendChild(swatch(t.indexOf("brand-") === 0 ? "--piq-" + t : "--piq-" + t, t)); });
+
+    var pairs = document.getElementById("pairs"); pairs.innerHTML = "";
+    PAIRS.forEach(function (p) {
+      var f = hex("--piq-" + p[0]), b = hex("--piq-" + p[1]), req = p[2] || 4.5, r = ratio(f, b);
+      var d = el("div", "sg-pair");
+      d.style.background = "var(--piq-" + p[1] + ")";
+      d.style.color = req === 3 ? "var(--piq-text-primary)" : "var(--piq-" + p[0] + ")";
+      if (req === 3) { d.style.boxShadow = "inset 0 0 0 3px var(--piq-" + p[0] + ")"; d.style.background = "var(--piq-" + p[1] + ")"; d.style.color = p[1] === "chrome-bg" ? "var(--piq-chrome-fg)" : "var(--piq-text-primary)"; }
+      d.innerHTML = "<strong>" + p[0] + "</strong><span>on " + p[1] + "</span><small><bdi dir=\"ltr\">" + f + "</bdi> / <bdi dir=\"ltr\">" + b + "</bdi> &middot; " + r.toFixed(2) + ":1 &middot; needs " + req + ":1 &middot; " + (r >= req ? "PASS" : "FAIL") + "</small>";
+      pairs.appendChild(d);
+    });
+
+    var cat = document.getElementById("dv-cat"), leg = document.getElementById("dv-cat-legend"); cat.innerHTML = ""; leg.innerHTML = "";
+    DV.forEach(function (n) {
+      var s = el("span"); s.style.background = "var(--piq-dv-cat-" + n + ")"; cat.appendChild(s);
+      leg.appendChild(el("span", "piq-legend__item", '<span class="piq-legend__swatch" style="background: var(--piq-dv-cat-' + n + ')"></span>' + n + " <bdi dir=\"ltr\">" + hex("--piq-dv-cat-" + n) + "</bdi>"));
+    });
+    var seq = document.getElementById("dv-seq"); seq.innerHTML = "";
+    for (var i = 1; i <= 9; i++) { var s1 = el("span"); s1.style.background = "var(--piq-dv-seq-" + i + ")"; seq.appendChild(s1); }
+    var dv = document.getElementById("dv-div"); dv.innerHTML = "";
+    DIV.forEach(function (k) { var s2 = el("span"); s2.style.background = "var(--piq-dv-div-" + k + ")"; dv.appendChild(s2); });
+  }
+
+  // static scales (theme-independent)
+  var sp = document.getElementById("space-scale");
+  ["1", "2", "3", "4", "5", "6", "8", "10", "12", "16", "20", "24"].forEach(function (k) {
+    var r = el("div", "piq-row"); r.appendChild(el("code", "", "space-" + k));
+    var bar = el("span", "sg-space-bar"); bar.style.width = "var(--piq-space-" + k + ")"; r.appendChild(bar);
+    r.appendChild(el("span", "piq-caption piq-text-secondary", (parseFloat(k) * 4) + " px")); sp.appendChild(r);
+  });
+  var rs = document.getElementById("radius-scale");
+  ["none", "xs", "sm", "md", "lg", "xl", "2xl", "pill"].forEach(function (k) { var b = el("div", "sg-box", "radius<br>" + k); b.style.borderRadius = "var(--piq-radius-" + k + ")"; rs.appendChild(b); });
+  var ss = document.getElementById("shadow-scale");
+  ["0", "1", "2", "3", "4"].forEach(function (k) { var b = el("div", "sg-box", "shadow-" + k); b.style.boxShadow = "var(--piq-shadow-" + k + ")"; b.style.borderRadius = "var(--piq-radius-lg)"; ss.appendChild(b); });
+
+  // hash options for screenshots: #dark, #tenant, #dark-tenant
+  var h = location.hash;
+  if (h.indexOf("tenant") > -1) setTenant("nordic-marine");
+  setTheme(h.indexOf("dark") > -1 ? "dark" : "light");
+})();
+</script>
+</body>
+</html>

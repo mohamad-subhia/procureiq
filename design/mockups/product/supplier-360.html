@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Havnefrakt Logistikk AS · ProcureIQ · P1-008 mockup</title>
+<!-- Design artifact (Phase 1, P1-008). Static, self-contained: no scripts, no CDNs, fonts or images, no style attributes.
+     Strings are hard-coded for review; the product reads all strings from i18n catalogs (de/en).
+     All figures come from design/data/nordic-marine/*.json (commit 853bd14). Elements with data-src are checked by the P1-008 trace script. -->
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="product.css">
+</head>
+<body>
+<svg class="piq-sr-only" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="piq-logomark" viewBox="0 0 48 48">
+      <rect class="lg-bg" width="48" height="48" rx="12"/>
+      <path class="lg-fg" d="M16 36V12h10a8 8 0 0 1 0 16h-4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="lg-node" cx="26" cy="20" r="2.75"/>
+      <path class="lg-layer" d="M24 36h9" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.75v.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.25"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4.5l8 6.5V20h-5.5v-5h-5v5H4z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.5l2 10.5h10.5l2-7.5H7"/><circle cx="9.5" cy="19" r="1.25"/><circle cx="17" cy="19" r="1.25"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3.5 20V10l5 3V10l5 3V5h4l1 15z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0zM12 16.5v4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5h12l2.5 8.5V19h-17z"/><path d="M3.5 13.5H9l1 2h4l1-2h5.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 3 3v6.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16 14a4.5 4.5 0 0 1 4.5 4.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </defs>
+</svg>
+<a class="piq-skip-link" href="#main">Skip to content</a>
+<div class="mk-annot" role="note"><strong>Static design mockup · P1-008</strong> · not a running product · capability labels show the IA target label (P1-004), not current build status · every figure is read from the committed synthetic dataset</div>
+<div class="piq-app">
+  <header class="piq-topbar">
+    <a class="piq-topbar__brand" href="#"><svg width="28" height="28" aria-hidden="true"><use href="#piq-logomark"/></svg>ProcureIQ</a>
+    <span class="piq-topbar__tenant">Nordic Marine Industries GmbH</span>
+    <span class="piq-demo-marker mk-topbar-marker"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data</span>
+    <span class="piq-spacer"></span>
+    <div class="piq-topbar__search" role="search"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-search"/></svg><label class="piq-sr-only" for="gs">Search suppliers, POs, invoices (Ctrl+K)</label><input id="gs" placeholder="Search suppliers, POs, invoices (Ctrl+K)"></div>
+    <button class="piq-topbar__icon-btn" type="button" aria-label="Notifications"><svg class="piq-icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    <span class="piq-avatar piq-avatar--sm mk-avatar-chrome" role="img" aria-label="Signed in as Lea Hoffmann (SUP)">LH</span>
+    <button class="piq-btn piq-btn--ghost piq-btn--sm mk-avatar-chrome" type="button">Sign out</button>
+  </header>
+  <nav class="piq-sidenav" aria-label="Main">
+    <div class="piq-sidenav__section piq-overline">Workspace</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-home"/></svg><span class="piq-sidenav__label">Home</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-inbox"/></svg><span class="piq-sidenav__label">Inbox</span></a><div class="piq-sidenav__section piq-overline">Source-to-Pay</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="piq-sidenav__label">Procurement</span></a><a class="piq-sidenav__item" href="#" aria-current="page"><svg class="piq-icon" aria-hidden="true"><use href="#i-factory"/></svg><span class="piq-sidenav__label">Suppliers</span></a><div class="piq-sidenav__section piq-overline">Insights</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Spend analytics</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-target"/></svg><span class="piq-sidenav__label">KPIs</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-spark"/></svg><span class="piq-sidenav__label">AI intelligence</span></a><div class="piq-sidenav__section piq-overline">Data &amp; integrations</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-plug"/></svg><span class="piq-sidenav__label">Integration center</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-db"/></svg><span class="piq-sidenav__label">ETL &amp; data quality</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Power BI</span><span class="piq-badge piq-badge--warning">MOCK</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-flow"/></svg><span class="piq-sidenav__label">Power Automate</span><span class="piq-badge piq-badge--warning">MOCK</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-db"/></svg><span class="piq-sidenav__label">SAP</span><span class="piq-badge piq-badge--warning">MOCK</span></a><div class="piq-sidenav__section piq-overline">Administration</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-shield"/></svg><span class="piq-sidenav__label">Security &amp; admin</span></a>
+  </nav>
+  <main class="piq-app__main" id="main" tabindex="-1">
+    <div class="piq-demo-banner"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data · fictional tenant Nordic Marine Industries GmbH, synthetic figures (design/data/nordic-marine, commit 853bd14)</div>
+    <!-- rev 2026-12-03b (IA-9): no breadcrumb — record overview `B/suppliers/{supplierId}` (depth 1); position shown by the record tabs; IA §9.1 shows breadcrumbs only at depth ≥ 2 below the module root and never uses sidebar group headings as crumbs. -->
+
+    <div class="piq-page-header mk-sp-2">
+      <div class="piq-page-header__text">
+        <h1 class="piq-page-header__title">Havnefrakt Logistikk AS <span class="piq-capability piq-capability--live">Live</span></h1>
+        <p class="piq-page-header__subtitle"><span class="piq-row"><span class="piq-status piq-status--success">Active</span><span class="piq-badge piq-badge--brand">Preferred</span><span class="piq-badge">Kraljic: Leverage</span><span>Oslo, NO · LOG Logistics (rank 2) · SAP vendor 0000100044</span><span class="piq-badge piq-badge--warning">MOCK</span></span></p>
+      </div>
+      <div class="piq-page-header__actions"><button class="piq-btn piq-btn--secondary" type="button">Request ESG update</button><button class="piq-btn piq-btn--primary" type="button">New sourcing request</button></div>
+    </div>
+    <nav class="piq-tabs mk-tabs-nav" aria-label="Supplier">
+      <a class="piq-tab" href="#" aria-current="page">Overview</a><a class="piq-tab" href="#bank">Profile</a><a class="piq-tab" href="#">Contacts</a><a class="piq-tab" href="#">Documents</a><a class="piq-tab" href="#">Performance</a><a class="piq-tab" href="#">Risk</a><a class="piq-tab" href="#">Activity</a>
+    </nav>
+    <div class="piq-alert piq-alert--warning" role="status"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Bank data under four-eyes verification.</strong> Bank country SE differs from supplier country NO (DQI-0009, rule DQ-SUP-003 “Bank account country matches supplier country”, severity high). Payments to new bank details stay blocked until a call-back is attested and a second person approves. <a href="#bank">Review verification</a></div></div>
+    <div class="piq-grid mk-sp-4">
+      <div class="piq-col-3 piq-kpi-tile mk-kpi-tile--compact"><div class="piq-kpi-tile__label">Spend, last 12 months<span class="piq-spacer"></span></div><div class="piq-kpi-tile__value" data-src="suppliers.json:SUP-0044.spend_ltm_eur" data-lang="en">€3.89<span class="piq-kpi-tile__unit">M</span></div><div class="piq-kpi-tile__meta">1.64 % of addressable spend · FY2025 €3.99 M</div></div>
+      <div class="piq-col-3 piq-kpi-tile mk-kpi-tile--compact"><div class="piq-kpi-tile__label">On-time delivery (LTM)<span class="piq-spacer"></span></div><div class="piq-kpi-tile__value" data-src="suppliers.json:SUP-0044.otd_pct" data-lang="en">73.7<span class="piq-kpi-tile__unit">%</span></div><div class="piq-kpi-tile__meta"><span class="piq-status piq-status--danger">Below target</span> tenant target 92 % (KPI-009) · 19 lines</div></div>
+      <div class="piq-col-3 piq-kpi-tile mk-kpi-tile--compact"><div class="piq-kpi-tile__label">Quality (ppm)<span class="piq-spacer"></span></div><div class="piq-kpi-tile__value" data-src="suppliers.json:SUP-0044.quality_ppm" data-lang="en">n/a</div><div class="piq-kpi-tile__meta">Service supplier: no parts received (quality_ppm is empty)</div></div>
+      <div class="piq-col-3 piq-kpi-tile mk-kpi-tile--compact"><div class="piq-kpi-tile__label">Risk score<span class="piq-spacer"></span></div><div class="piq-kpi-tile__value" data-src="suppliers.json:SUP-0044.risk_score" data-lang="en">31<span class="piq-kpi-tile__unit">/ 100</span></div><div class="piq-kpi-tile__meta"><span class="piq-status piq-status--success">Low</span> assessed 28 Jun 2026</div></div>
+    </div>
+    <div class="mk-split mk-split--wide-aside mk-sp-4">
+      <div class="piq-stack">
+        <section class="piq-card" aria-labelledby="ctr-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="ctr-h">Contracts (1)</h2><span class="piq-spacer"></span><span class="piq-demo-marker">Demo data</span></div>
+          <div class="piq-card__body piq-stack">
+            <div class="piq-row"><a href="#" class="mk-strong">CTR-2024-010</a><span>Logistics - freight rate agreement 2024-2028</span><span class="piq-status piq-status--success">Active</span><span class="piq-badge">Freight rate agreement</span><span class="piq-badge piq-badge--warning">Contract module: FUTURE (IA P1-004)</span></div>
+            <dl class="mk-dl">
+              <dt>Term</dt><dd>1 Aug 2024 – 31 Jul 2028 · 609 days to expiry · notice 90 days · auto-renewal no</dd>
+              <dt>Value</dt><dd><span aria-hidden="true">—</span> <span class="mk-caption">Restricted: contract values, prices and savings are not shown to Supplier managers (RBAC §3.1 “supplier-linked, no prices”).</span> · contract currency NOK</dd>
+              <dt>Terms</dt><dd>price adjustment cpi annual · NET45 · owner Svenja Möllerhoff</dd>
+              <dt>Savings</dt><dd><span aria-hidden="true">—</span> <span class="piq-sr-only">Restricted</span></dd>
+            </dl>
+            <div><div class="piq-progress-label"><span>Consumed (amounts restricted)</span><span data-src="contracts.json:CTR-2024-010.consumption_pct" data-lang="en">63.0 %</span></div>
+              <div class="mk-bar-full" role="img" aria-label="Contract consumption 63.0 %"><svg viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" width="400" height="10" rx="5.0"/><rect class="dv-seq" width="252.0" height="10" rx="5.0"/></svg></div></div>
+          </div>
+        </section>
+        <section class="piq-card" id="bank" aria-labelledby="bank-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="bank-h">Bank data · four-eyes verification</h2><span class="piq-spacer"></span><span class="piq-status piq-status--warning">Verification pending</span></div>
+          <div class="piq-card__body piq-stack">
+            <dl class="mk-dl">
+              <dt>IBAN</dt><dd><span class="mk-masked" data-mask="iban">SE•• •••• •••• •••• •••• 1834</span> <button class="piq-btn piq-btn--ghost piq-btn--sm" type="button" aria-disabled="true" aria-describedby="iban-r"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-eye"/></svg>Show</button> <span class="mk-disabled-reason" id="iban-r"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>Requires Finance controller: only Finance can reveal the active IBAN (re-authentication, 60 s, audited). You can reveal only a bank-data change you requested yourself.</span></dd>
+              <dt>Bank country / supplier country</dt><dd><span class="piq-badge piq-badge--danger">SE ≠ NO</span> rule DQ-SUP-003 pass rate 96.7 % (2 of 60 suppliers fail)</dd>
+              <dt>VAT ID</dt><dd><span class="mk-masked">NO*****2178MVA</span></dd>
+              <dt>Payment terms</dt><dd>NET45 (45 days) · currency NOK</dd>
+            </dl>
+            <div class="mk-foureyes">
+              <div class="mk-step__body"><span class="piq-overline">1 · Detected</span><span class="mk-small">Bank country SE differs from supplier country NO</span><span class="mk-caption">30 Nov 2026, 02:14 UTC · DQ-RUN-20261130-0200</span><span class="piq-status piq-status--success">Done</span></div>
+              <div class="mk-step__body"><span class="piq-overline">2 · Call-back attestation (maker)</span><span class="mk-small">Verify bank details by call-back (fraud prevention) and document exception. Maker: Supplier manager (you, SOD-02).</span><span class="mk-caption">Call the contact registered before the change; record who, when, number used.</span><button class="piq-btn piq-btn--secondary piq-btn--sm" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>Record call-back</button></div>
+              <div class="mk-step__body"><span class="piq-overline">3 · Approval (checker)</span><span class="mk-small">Finance controller, a different person from the maker.</span><span class="mk-disabled-reason"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>No approve button for the person who recorded the call-back (four-eyes, SR-20).</span><span class="piq-status">Not started</span></div>
+            </div>
+            <div class="mk-note"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg><span><b>Design note:</b> the dataset holds no proposed new bank account, so the masked side-by-side diff (old ↔ new, both masked) is specified in the screen spec but not filled here. The IBAN is shown exactly as stored (<code>iban_masked</code>); its pattern hides the check digits, unlike SR-06 (finding P1-008-F3). The dataset assigns DQI-0009 to the data steward (<code>assigned_role</code>); that covers DQ triage only. Per SOD-02 the call-back maker is the Supplier manager and the checker is Finance; the data steward has no bank-data transactions (RBAC §3.11).</span></div>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="po-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="po-h">Recent purchase orders</h2></div>
+          <div class="piq-card__body"><p class="mk-disabled-reason"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>Restricted for your role. Purchase orders and their amounts are shown to buyers, category managers, the Procurement manager, Finance and auditors (RBAC §3.1); Supplier managers see “—”.</p></div>
+        </section>
+      </div>
+      <aside class="piq-stack" aria-label="Risk and sustainability">
+        <section class="piq-card" aria-labelledby="risk-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="risk-h">Risk drivers</h2><span class="piq-spacer"></span><span class="mk-caption">0 = low · 100 = high</span></div>
+          <div class="piq-card__body"><div class="mk-meter"><span>Financial</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" width="200" height="10" rx="5.0"/><rect class="dv-warn" width="110.0" height="10" rx="5.0"/></svg><span class="mk-meter__val" data-src="suppliers.json:SUP-0044.risk_drivers.financial" data-lang="en">55</span></div><div class="mk-meter"><span>Geopolitical</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" width="200" height="10" rx="5.0"/><rect class="dv-seq" width="28.0" height="10" rx="5.0"/></svg><span class="mk-meter__val" data-src="suppliers.json:SUP-0044.risk_drivers.geopolitical" data-lang="en">14</span></div><div class="mk-meter"><span>Supply dependency</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" width="200" height="10" rx="5.0"/><rect class="dv-seq" width="36.0" height="10" rx="5.0"/></svg><span class="mk-meter__val" data-src="suppliers.json:SUP-0044.risk_drivers.supply_dependency" data-lang="en">18</span></div><div class="mk-meter"><span>Compliance</span><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" width="200" height="10" rx="5.0"/><rect class="dv-seq" width="48.0" height="10" rx="5.0"/></svg><span class="mk-meter__val" data-src="suppliers.json:SUP-0044.risk_drivers.compliance" data-lang="en">24</span></div></div>
+        </section>
+        <section class="piq-card" aria-labelledby="esg-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="esg-h">ESG and certificates</h2></div>
+          <div class="piq-card__body piq-stack">
+            <div class="piq-row"><span class="mk-match__amount" data-src="suppliers.json:SUP-0044.esg_score" data-lang="en">61</span><span class="mk-muted">/ 100 · rating</span><span class="piq-badge piq-badge--warning">C</span></div>
+            <p class="mk-caption">Assessed 28 Jun 2025 · tenant spend-weighted ESG 63.9 (KPI-018). Assessment valid up to 24 months (rule DQ-SUP-005).</p>
+            <div class="piq-row"><span class="piq-badge">ISO 9001</span><span class="piq-badge">Class society approval: not recorded</span></div>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="ai-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="ai-h">AI risk signal</h2><span class="piq-spacer"></span><span class="mk-ai-label"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-spark"/></svg>AI-generated</span></div>
+          <div class="piq-card__body piq-stack piq-stack--tight">
+            <span class="mk-strong">Risk signal: Havnefrakt Logistikk AS</span><span class="mk-small">on-time delivery 73.7 % (LTM, 19 lines).</span>
+            <div class="piq-row"><span class="mk-conf">Confidence 0.60</span><span class="piq-status piq-status--info">New</span><span class="mk-refs"><code>SUP-0044</code></span></div>
+            <span class="mk-caption">Synthetic placeholder: deterministic rule in tools/gen_demo_data.py. No ML or LLM model was used.</span>
+            <div class="mk-actions"><button class="piq-btn piq-btn--secondary piq-btn--sm" type="button">Accept signal</button><button class="piq-btn piq-btn--ghost piq-btn--sm" type="button">Dismiss</button></div>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="ct-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="ct-h">Contacts</h2></div>
+          <div class="piq-card__body"><p class="mk-caption">No named contacts in the demo dataset by design (data minimisation, gap G-03). Role labels only, e.g. “Sales coordinator”.</p></div>
+        </section>
+      </aside>
+    </div>
+    <section class="mk-section" aria-labelledby="st-h"><h2 class="mk-h3" id="st-h">Screen states (specified in docs/design/screen-specs-product.md)</h2><div class="mk-states mk-sp-2"><div class="mk-state"><span class="mk-caption">Loading</span><div aria-busy="true" class="piq-stack piq-stack--tight"><span class="piq-skeleton piq-skeleton--text-lg"></span><span class="piq-skeleton"></span><span class="piq-skeleton piq-skeleton--block"></span></div></div><div class="mk-state"><span class="mk-caption">Error</span><div class="piq-alert piq-alert--danger" role="alert"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Supplier could not be loaded</strong><p class="mk-small">Try again. If it keeps failing, contact your administrator with correlation ID ⟨runtime value⟩.</p></div></div></div><div class="mk-state"><span class="mk-caption">Not found / other tenant</span><div class="piq-empty"><div class="piq-empty__title">Supplier not found</div><p class="piq-empty__text">Identical for missing and out-of-scope records (SR-19).</p></div></div><div class="mk-state"><span class="mk-caption">Permission: bank data hidden</span><div class="piq-stack piq-stack--tight"><span class="mk-masked">SE•• •••• •••• •••• •••• 1834</span><span class="mk-disabled-reason"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>Revealing the active IBAN requires the Finance controller role (step-up, 60 s). A Supplier manager may reveal only a pending change they requested.</span></div></div></div></section>
+
+  </main>
+</div>
+</body>
+</html>

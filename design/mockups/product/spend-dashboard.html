@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spend overview · ProcureIQ · P1-008 mockup</title>
+<!-- Design artifact (Phase 1, P1-008). Static, self-contained: no scripts, no CDNs, fonts or images, no style attributes.
+     Strings are hard-coded for review; the product reads all strings from i18n catalogs (de/en).
+     All figures come from design/data/nordic-marine/*.json (commit 853bd14). Elements with data-src are checked by the P1-008 trace script. -->
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="product.css">
+</head>
+<body>
+<svg class="piq-sr-only" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="piq-logomark" viewBox="0 0 48 48">
+      <rect class="lg-bg" width="48" height="48" rx="12"/>
+      <path class="lg-fg" d="M16 36V12h10a8 8 0 0 1 0 16h-4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="lg-node" cx="26" cy="20" r="2.75"/>
+      <path class="lg-layer" d="M24 36h9" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.75v.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.25"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4.5l8 6.5V20h-5.5v-5h-5v5H4z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.5l2 10.5h10.5l2-7.5H7"/><circle cx="9.5" cy="19" r="1.25"/><circle cx="17" cy="19" r="1.25"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3.5 20V10l5 3V10l5 3V5h4l1 15z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0zM12 16.5v4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5h12l2.5 8.5V19h-17z"/><path d="M3.5 13.5H9l1 2h4l1-2h5.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 3 3v6.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16 14a4.5 4.5 0 0 1 4.5 4.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </defs>
+</svg>
+<a class="piq-skip-link" href="#main">Skip to content</a>
+<div class="mk-annot" role="note"><strong>Static design mockup · P1-008</strong> · not a running product · capability labels show the IA target label (P1-004), not current build status · every figure is read from the committed synthetic dataset</div>
+<div class="piq-app">
+  <header class="piq-topbar">
+    <a class="piq-topbar__brand" href="#"><svg width="28" height="28" aria-hidden="true"><use href="#piq-logomark"/></svg>ProcureIQ</a>
+    <span class="piq-topbar__tenant">Nordic Marine Industries GmbH</span>
+    <span class="piq-demo-marker mk-topbar-marker"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data</span>
+    <span class="piq-spacer"></span>
+    <div class="piq-topbar__search" role="search"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-search"/></svg><label class="piq-sr-only" for="gs">Search suppliers, POs, invoices (Ctrl+K)</label><input id="gs" placeholder="Search suppliers, POs, invoices (Ctrl+K)"></div>
+    <button class="piq-topbar__icon-btn" type="button" aria-label="Notifications"><svg class="piq-icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    <span class="piq-avatar piq-avatar--sm mk-avatar-chrome" role="img" aria-label="Signed in as Dr. Katrin Albers (PM)">KA</span>
+    <button class="piq-btn piq-btn--ghost piq-btn--sm mk-avatar-chrome" type="button">Sign out</button>
+  </header>
+  <nav class="piq-sidenav" aria-label="Main">
+    <div class="piq-sidenav__section piq-overline">Workspace</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-home"/></svg><span class="piq-sidenav__label">Home</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-inbox"/></svg><span class="piq-sidenav__label">Inbox</span></a><div class="piq-sidenav__section piq-overline">Source-to-Pay</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="piq-sidenav__label">Procurement</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-factory"/></svg><span class="piq-sidenav__label">Suppliers</span></a><div class="piq-sidenav__section piq-overline">Insights</div><a class="piq-sidenav__item" href="#" aria-current="page"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Spend analytics</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-target"/></svg><span class="piq-sidenav__label">KPIs</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-spark"/></svg><span class="piq-sidenav__label">AI intelligence</span></a><div class="piq-sidenav__section piq-overline">Data &amp; integrations</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-plug"/></svg><span class="piq-sidenav__label">Integration center</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-db"/></svg><span class="piq-sidenav__label">ETL &amp; data quality</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Power BI</span><span class="piq-badge piq-badge--warning">MOCK</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-flow"/></svg><span class="piq-sidenav__label">Power Automate</span><span class="piq-badge piq-badge--warning">MOCK</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-db"/></svg><span class="piq-sidenav__label">SAP</span><span class="piq-badge piq-badge--warning">MOCK</span></a><div class="piq-sidenav__section piq-overline">Administration</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-shield"/></svg><span class="piq-sidenav__label">Security &amp; admin</span></a>
+  </nav>
+  <main class="piq-app__main" id="main" tabindex="-1">
+    <div class="piq-demo-banner"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data · fictional tenant Nordic Marine Industries GmbH, synthetic figures (design/data/nordic-marine, commit 853bd14)</div>
+    <!-- rev 2026-12-03b (IA-9): no breadcrumb — module overview `B/spend`; IA §9.1 shows breadcrumbs only at depth ≥ 2 below the module root and never uses sidebar group headings as crumbs. -->
+
+    <div class="piq-page-header mk-sp-2">
+      <div class="piq-page-header__text"><h1 class="piq-page-header__title">Spend overview <span class="piq-capability piq-capability--live">Live</span></h1><p class="piq-page-header__subtitle">FY2026 year to date · 1 Jan – 30 Nov 2026 · addressable external spend, net · EUR</p></div>
+      <div class="piq-page-header__actions"><button class="piq-btn piq-btn--ghost" type="button">Open in Power BI <span class="piq-badge piq-badge--warning">MOCK</span></button><button class="piq-btn piq-btn--secondary" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button></div>
+    </div>
+    <div class="piq-filters" role="search" aria-label="Spend overview">
+      <button class="piq-chip" type="button" aria-pressed="true"><span class="piq-chip__key">Period:</span> FY2026 YTD</button>
+      <button class="piq-chip" type="button"><span class="piq-chip__key">Plant:</span> All plants (3)</button>
+      <button class="piq-chip" type="button"><span class="piq-chip__key">Category:</span> All categories (10)</button>
+      <button class="piq-chip" type="button"><span class="piq-chip__key">Currency:</span> EUR</button>
+      <span class="piq-filters__result" aria-live="polite">Data as of 30 Nov 2026</span>
+    </div>
+    <div class="piq-grid mk-sp-4">
+      <div class="piq-col-3 piq-kpi-tile">
+  <div class="piq-kpi-tile__label">Addressable spend<span class="piq-spacer"></span><span class="piq-status piq-status--info">Info</span></div>
+  <div class="piq-kpi-tile__value" data-src="kpis.json:KPI-001" data-lang="en">€259.9<span class="piq-kpi-tile__unit">M</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--neutral mk-delta--up-neutral">+€9.3 M</span> vs FY2025 same period</div>
+  <div class="piq-kpi-tile__meta"><span class="mk-nowrap">Plan €262.9 M</span><span aria-hidden="true">·</span><a href="#" class="mk-nowrap">Definition KPI-001</a></div>
+</div><div class="piq-col-3 piq-kpi-tile">
+  <div class="piq-kpi-tile__label">Spend under management<span class="piq-spacer"></span><span class="piq-status piq-status--danger">Off target</span></div>
+  <div class="piq-kpi-tile__value" data-src="kpis.json:KPI-002" data-lang="en">75.6<span class="piq-kpi-tile__unit">%</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--positive">+0.2 pp</span> vs FY2025 same period</div>
+  <div class="piq-kpi-tile__meta"><span class="mk-nowrap">Target 85 %</span><span aria-hidden="true">·</span><a href="#" class="mk-nowrap">Definition KPI-002</a></div>
+</div><div class="piq-col-3 piq-kpi-tile">
+  <div class="piq-kpi-tile__label">Contract coverage %<span class="piq-spacer"></span><span class="piq-status piq-status--warning">Near target</span></div>
+  <div class="piq-kpi-tile__value" data-src="kpis.json:KPI-003" data-lang="en">65.0<span class="piq-kpi-tile__unit">%</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--positive">+9.2 pp</span> vs FY2025 same period</div>
+  <div class="piq-kpi-tile__meta"><span class="mk-nowrap">Target 70 %</span><span aria-hidden="true">·</span><a href="#" class="mk-nowrap">Definition KPI-003</a></div>
+</div><div class="piq-col-3 piq-kpi-tile">
+  <div class="piq-kpi-tile__label">Maverick spend %<span class="piq-spacer"></span><span class="piq-status piq-status--warning">Near target</span></div>
+  <div class="piq-kpi-tile__value" data-src="kpis.json:KPI-004" data-lang="en">4.2<span class="piq-kpi-tile__unit">%</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-delta mk-delta--down-good">−0.8 pp</span> vs FY2025 same period</div>
+  <div class="piq-kpi-tile__meta"><span class="mk-nowrap">Target 4 %</span><span aria-hidden="true">·</span><a href="#" class="mk-nowrap">Definition KPI-004</a></div>
+</div>
+    </div>
+    <div class="piq-grid mk-sp-4">
+      <section class="piq-col-8 piq-card" aria-labelledby="cat-t">
+        <div class="piq-card__header"><h2 class="piq-card__title" id="cat-t">Spend by category and plant</h2><span class="piq-spacer"></span><div class="piq-legend"><span class="piq-legend__item"><span class="piq-legend__swatch mk-sw-1"></span>Kiel</span><span class="piq-legend__item"><span class="piq-legend__swatch mk-sw-2"></span>Rostock</span><span class="piq-legend__item"><span class="piq-legend__swatch mk-sw-3"></span>Gdańsk</span></div></div>
+        <div class="piq-card__body"><p class="mk-caption mk-chart-desc" id="cat-d">Steel & plates is the largest category; Kiel carries half of all addressable spend.</p><svg class="mk-chart" viewBox="0 0 680 328" role="img" aria-labelledby="cat-t cat-d"><line class="dv-grid" x1="190.0" x2="190.0" y1="0" y2="306"/><text class="dv-label" x="190.0" y="322" text-anchor="middle">0 M</text><line class="dv-grid" x1="316.6" x2="316.6" y1="0" y2="306"/><text class="dv-label" x="316.6" y="322" text-anchor="middle">20 M</text><line class="dv-grid" x1="443.2" x2="443.2" y1="0" y2="306"/><text class="dv-label" x="443.2" y="322" text-anchor="middle">40 M</text><text class="dv-label" x="180" y="19" text-anchor="end">Steel &amp; plates</text><rect class="dv-1" x="190.0" y="6" width="124.6" height="18"/><rect class="dv-2" x="314.6" y="6" width="51.1" height="18"/><rect class="dv-3" x="365.8" y="6" width="174.2" height="18"/><text class="dv-label-strong" x="548.0" y="19">€55.3 M · 21.3 %</text><text class="dv-label" x="180" y="49" text-anchor="end">Propulsion</text><rect class="dv-1" x="190.0" y="36" width="135.1" height="18"/><rect class="dv-2" x="325.1" y="36" width="110.1" height="18"/><rect class="dv-3" x="435.2" y="36" width="12.4" height="18"/><text class="dv-label-strong" x="455.6" y="49">€40.7 M · 15.7 %</text><text class="dv-label" x="180" y="79" text-anchor="end">Electrical &amp; automation</text><rect class="dv-1" x="190.0" y="66" width="137.5" height="18"/><rect class="dv-2" x="327.5" y="66" width="69.9" height="18"/><rect class="dv-3" x="397.5" y="66" width="23.2" height="18"/><text class="dv-label-strong" x="428.7" y="79">€36.4 M · 14.0 %</text><text class="dv-label" x="180" y="109" text-anchor="end">Engineering services</text><rect class="dv-1" x="190.0" y="96" width="124.9" height="18"/><rect class="dv-2" x="314.9" y="96" width="37.4" height="18"/><rect class="dv-3" x="352.2" y="96" width="18.1" height="18"/><text class="dv-label-strong" x="378.3" y="109">€28.5 M · 11.0 %</text><text class="dv-label" x="180" y="139" text-anchor="end">Castings &amp; forgings</text><rect class="dv-1" x="190.0" y="126" width="52.9" height="18"/><rect class="dv-2" x="242.9" y="126" width="59.3" height="18"/><rect class="dv-3" x="302.3" y="126" width="19.7" height="18"/><text class="dv-label-strong" x="330.0" y="139">€20.8 M · 8.0 %</text><text class="dv-label" x="180" y="169" text-anchor="end">Hydraulics</text><rect class="dv-1" x="190.0" y="156" width="45.8" height="18"/><rect class="dv-2" x="235.8" y="156" width="58.8" height="18"/><rect class="dv-3" x="294.5" y="156" width="11.4" height="18"/><text class="dv-label-strong" x="313.9" y="169">€18.3 M · 7.0 %</text><text class="dv-label" x="180" y="199" text-anchor="end">Logistics</text><rect class="dv-1" x="190.0" y="186" width="51.4" height="18"/><rect class="dv-2" x="241.4" y="186" width="29.2" height="18"/><rect class="dv-3" x="270.6" y="186" width="34.9" height="18"/><text class="dv-label-strong" x="313.5" y="199">€18.2 M · 7.0 %</text><text class="dv-label" x="180" y="229" text-anchor="end">MRO</text><rect class="dv-1" x="190.0" y="216" width="50.9" height="18"/><rect class="dv-2" x="240.9" y="216" width="29.9" height="18"/><rect class="dv-3" x="270.7" y="216" width="20.1" height="18"/><text class="dv-label-strong" x="298.8" y="229">€15.9 M · 6.1 %</text><text class="dv-label" x="180" y="259" text-anchor="end">IT &amp; services</text><rect class="dv-1" x="190.0" y="246" width="71.1" height="18"/><rect class="dv-2" x="261.1" y="246" width="14.8" height="18"/><rect class="dv-3" x="275.9" y="246" width="10.1" height="18"/><text class="dv-label-strong" x="294.0" y="259">€15.2 M · 5.8 %</text><text class="dv-label" x="180" y="289" text-anchor="end">Coatings &amp; paints</text><rect class="dv-1" x="190.0" y="276" width="29.8" height="18"/><rect class="dv-2" x="219.8" y="276" width="13.4" height="18"/><rect class="dv-3" x="233.2" y="276" width="23.2" height="18"/><text class="dv-label-strong" x="264.4" y="289">€10.5 M · 4.0 %</text><line class="dv-axis" x1="190" x2="190" y1="0" y2="306"/></svg>
+        <div class="mk-chart-meta"><span class="piq-badge piq-badge--warning">MOCK</span><span>Source: SAP S/4HANA purchase-order delta via MOCK adapter · last run 30 Nov 2026, 18:03 UTC · spend cube spend_monthly.json</span><span class="piq-spacer"></span><a href="#cat-table">View as table</a></div></div>
+      </section>
+      <section class="piq-col-4 piq-card" aria-labelledby="att-t">
+        <div class="piq-card__header"><h2 class="piq-card__title" id="att-t">Needs attention</h2></div>
+        <div class="piq-card__body"><div class="mk-attn"><span class="mk-strong">Open invoice exceptions</span><span class="mk-attn__value" data-src="kpis.json:KPI-014" data-lang="en">20</span><div class="mk-attn__meta"><span class="piq-status piq-status--danger">Off target</span><span>€3.79 M open value · Target ≤ 10</span></div></div><div class="mk-attn"><span class="mk-strong">Pending approvals (avg. age)</span><span class="mk-attn__value" data-src="kpis.json:KPI-015" data-lang="en">5.0 days</span><div class="mk-attn__meta"><span class="piq-status piq-status--warning">Near target</span><span>28 requisitions pending · Target ≤ 3 days</span></div></div><div class="mk-attn"><span class="mk-strong">Contracts expiring ≤ 90 days</span><span class="mk-attn__value" data-src="kpis.json:KPI-016" data-lang="en">5</span><div class="mk-attn__meta"><span class="piq-status piq-status--warning">Near target</span><span>€27.3 M annual value · Target ≤ 3</span></div></div><div class="mk-attn"><span class="mk-strong">High-risk supplier spend share</span><span class="mk-attn__value" data-src="kpis.json:KPI-017" data-lang="en">5.3 %</span><div class="mk-attn__meta"><span class="piq-status piq-status--warning">Near target</span><span>Target ≤ 5 %</span></div></div></div>
+      </section>
+    </div>
+    <div class="piq-grid mk-sp-4">
+      <section class="piq-col-8 piq-card" aria-labelledby="tr-t">
+        <div class="piq-card__header"><h2 class="piq-card__title" id="tr-t">Monthly addressable spend</h2></div>
+        <div class="piq-card__body"><p class="mk-caption mk-chart-desc" id="tr-d">Last 12 months, Dec 2025 – Nov 2026, EUR million.</p><svg class="mk-chart" viewBox="0 0 680 230" role="img" aria-labelledby="tr-t tr-d"><line class="dv-grid" x1="44" x2="670" y1="190.0" y2="190.0"/><text class="dv-label" x="38" y="194.0" text-anchor="end">0</text><line class="dv-grid" x1="44" x2="670" y1="133.3" y2="133.3"/><text class="dv-label" x="38" y="137.3" text-anchor="end">10</text><line class="dv-grid" x1="44" x2="670" y1="76.7" y2="76.7"/><text class="dv-label" x="38" y="80.7" text-anchor="end">20</text><line class="dv-grid" x1="44" x2="670" y1="20.0" y2="20.0"/><text class="dv-label" x="38" y="24.0" text-anchor="end">30</text><rect class="dv-seq" x="50.0" y="72.9" width="40.2" height="117.1"/><text class="dv-label-strong" x="70.1" y="67.9" text-anchor="middle">20.7</text><text class="dv-label" x="70.1" y="206" text-anchor="middle">Dec</text><rect class="dv-seq" x="102.2" y="67.7" width="40.2" height="122.3"/><text class="dv-label-strong" x="122.2" y="62.7" text-anchor="middle">21.6</text><text class="dv-label" x="122.2" y="206" text-anchor="middle">Jan</text><rect class="dv-seq" x="154.3" y="59.0" width="40.2" height="131.0"/><text class="dv-label-strong" x="174.4" y="54.0" text-anchor="middle">23.1</text><text class="dv-label" x="174.4" y="206" text-anchor="middle">Feb</text><rect class="dv-seq" x="206.5" y="50.1" width="40.2" height="139.9"/><text class="dv-label-strong" x="226.6" y="45.1" text-anchor="middle">24.7</text><text class="dv-label" x="226.6" y="206" text-anchor="middle">Mar</text><rect class="dv-seq" x="258.7" y="50.5" width="40.2" height="139.5"/><text class="dv-label-strong" x="278.7" y="45.5" text-anchor="middle">24.6</text><text class="dv-label" x="278.7" y="206" text-anchor="middle">Apr</text><rect class="dv-seq" x="310.8" y="56.4" width="40.2" height="133.6"/><text class="dv-label-strong" x="330.9" y="51.4" text-anchor="middle">23.6</text><text class="dv-label" x="330.9" y="206" text-anchor="middle">May</text><rect class="dv-seq" x="363.0" y="54.2" width="40.2" height="135.8"/><text class="dv-label-strong" x="383.1" y="49.2" text-anchor="middle">24.0</text><text class="dv-label" x="383.1" y="206" text-anchor="middle">Jun</text><rect class="dv-seq" x="415.2" y="65.4" width="40.2" height="124.6"/><text class="dv-label-strong" x="435.2" y="60.4" text-anchor="middle">22.0</text><text class="dv-label" x="435.2" y="206" text-anchor="middle">Jul</text><rect class="dv-seq" x="467.3" y="78.6" width="40.2" height="111.4"/><text class="dv-label-strong" x="487.4" y="73.6" text-anchor="middle">19.7</text><text class="dv-label" x="487.4" y="206" text-anchor="middle">Aug</text><rect class="dv-seq" x="519.5" y="40.2" width="40.2" height="149.8"/><text class="dv-label-strong" x="539.6" y="35.2" text-anchor="middle">26.4</text><text class="dv-label" x="539.6" y="206" text-anchor="middle">Sep</text><rect class="dv-seq" x="571.7" y="49.6" width="40.2" height="140.4"/><text class="dv-label-strong" x="591.8" y="44.6" text-anchor="middle">24.8</text><text class="dv-label" x="591.8" y="206" text-anchor="middle">Oct</text><rect class="dv-seq-hi" x="623.8" y="45.5" width="40.2" height="144.5"/><text class="dv-label-strong" x="643.9" y="40.5" text-anchor="middle">25.5</text><text class="dv-label" x="643.9" y="206" text-anchor="middle">Nov</text><line class="dv-axis" x1="44" x2="670" y1="190" y2="190"/></svg></div>
+      </section>
+      <section class="piq-col-4 piq-card" aria-labelledby="pl-t">
+        <div class="piq-card__header"><h2 class="piq-card__title" id="pl-t">Spend by plant</h2></div>
+        <div class="piq-card__body"><div class="mk-barrow"><div class="piq-row piq-row--between"><span class="mk-strong">Kiel <span class="mk-caption">KI01</span></span><span class="mk-meter__val">50.1 %</span></div><div class="mk-bar-full"><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" width="200" height="10" rx="5.0"/><rect class="dv-1" width="200.0" height="10" rx="5.0"/></svg></div><div class="mk-caption mk-tabular">€130,151,324</div></div><div class="mk-barrow"><div class="piq-row piq-row--between"><span class="mk-strong">Rostock <span class="mk-caption">RO01</span></span><span class="mk-meter__val">28.8 %</span></div><div class="mk-bar-full"><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" width="200" height="10" rx="5.0"/><rect class="dv-2" width="115.0" height="10" rx="5.0"/></svg></div><div class="mk-caption mk-tabular">€74,853,441</div></div><div class="mk-barrow"><div class="piq-row piq-row--between"><span class="mk-strong">Gdańsk <span class="mk-caption">GD01</span></span><span class="mk-meter__val">21.1 %</span></div><div class="mk-bar-full"><svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect class="dv-track" width="200" height="10" rx="5.0"/><rect class="dv-3" width="84.3" height="10" rx="5.0"/></svg></div><div class="mk-caption mk-tabular">€54,876,830</div></div></div>
+      </section>
+    </div>
+    <h2 class="mk-h2 mk-section">Delivery, invoicing and cycle time</h2>
+    <div class="piq-grid mk-sp-2">
+      <div class="piq-col-3 piq-kpi-tile">
+  <div class="piq-kpi-tile__label">On-time delivery %<span class="piq-spacer"></span><span class="piq-status piq-status--warning">Near target</span></div>
+  <div class="piq-kpi-tile__value" data-src="kpis.json:KPI-009" data-lang="en">91.4<span class="piq-kpi-tile__unit">%</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-badge piq-badge--info">demo approximation</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--positive">+1.3 pp</span> vs FY2025 same period</div>
+  <div class="piq-kpi-tile__meta"><span class="mk-nowrap">Target 92 %</span><span aria-hidden="true">·</span><a href="#" class="mk-nowrap">Definition KPI-009</a></div>
+</div><div class="piq-col-3 piq-kpi-tile">
+  <div class="piq-kpi-tile__label">Invoice first-time-match rate<span class="piq-spacer"></span><span class="piq-status piq-status--danger">Off target</span></div>
+  <div class="piq-kpi-tile__value" data-src="kpis.json:KPI-011" data-lang="en">78.5<span class="piq-kpi-tile__unit">%</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--negative">−0.5 pp</span> vs FY2025 same period</div>
+  <div class="piq-kpi-tile__meta"><span class="mk-nowrap">Target 85 %</span><span aria-hidden="true">·</span><a href="#" class="mk-nowrap">Definition KPI-011</a></div>
+</div><div class="piq-col-3 piq-kpi-tile">
+  <div class="piq-kpi-tile__label">Payment-term compliance %<span class="piq-spacer"></span><span class="piq-status piq-status--danger">Off target</span></div>
+  <div class="piq-kpi-tile__value" data-src="kpis.json:KPI-012" data-lang="en">89.5<span class="piq-kpi-tile__unit">%</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-delta piq-delta--negative">−1.8 pp</span> vs FY2025 same period</div>
+  <div class="piq-kpi-tile__meta"><span class="mk-nowrap">Target 95 %</span><span aria-hidden="true">·</span><a href="#" class="mk-nowrap">Definition KPI-012</a></div>
+</div><div class="piq-col-3 piq-kpi-tile">
+  <div class="piq-kpi-tile__label">PO cycle time<span class="piq-spacer"></span><span class="piq-status piq-status--danger">Off target</span></div>
+  <div class="piq-kpi-tile__value" data-src="kpis.json:KPI-008" data-lang="en">12.0<span class="piq-kpi-tile__unit">days</span></div>
+  <div class="piq-kpi-tile__meta"><span class="piq-badge piq-badge--info">demo approximation</span></div>
+  <div class="piq-kpi-tile__meta"><span>No prior-year value in dataset</span></div>
+  <div class="piq-kpi-tile__meta"><span class="mk-nowrap">Target 7 days</span><span aria-hidden="true">·</span><a href="#" class="mk-nowrap">Definition KPI-008</a></div>
+</div>
+    </div>
+    <section class="mk-section" id="cat-table" aria-label="View as table"><div class="piq-table-wrap"><table class="piq-table piq-table--dense">
+<caption>Spend by category and plant, FY2026 YTD (EUR)</caption>
+<thead><tr><th scope="col">Category</th><th scope="col" class="piq-num">Kiel</th><th scope="col" class="piq-num">Rostock</th><th scope="col" class="piq-num">Gdańsk</th><th scope="col" class="piq-num">Total</th><th scope="col" class="piq-num">Share</th></tr></thead>
+<tbody><tr><th scope="row">Steel &amp; plates <span class="mk-caption">STL</span></th><td class="piq-num">19,686,733</td><td class="piq-num">8,075,033</td><td class="piq-num">27,520,926</td><td class="piq-num mk-strong">55,282,692</td><td class="piq-num">21.3 %</td></tr><tr><th scope="row">Propulsion <span class="mk-caption">PRP</span></th><td class="piq-num">21,337,399</td><td class="piq-num">17,392,691</td><td class="piq-num">1,961,321</td><td class="piq-num mk-strong">40,691,411</td><td class="piq-num">15.7 %</td></tr><tr><th scope="row">Electrical &amp; automation <span class="mk-caption">ELA</span></th><td class="piq-num">21,722,671</td><td class="piq-num">11,048,567</td><td class="piq-num">3,662,268</td><td class="piq-num mk-strong">36,433,507</td><td class="piq-num">14.0 %</td></tr><tr><th scope="row">Engineering services <span class="mk-caption">ENG</span></th><td class="piq-num">19,723,085</td><td class="piq-num">5,900,460</td><td class="piq-num">2,860,172</td><td class="piq-num mk-strong">28,483,716</td><td class="piq-num">11.0 %</td></tr><tr><th scope="row">Castings &amp; forgings <span class="mk-caption">CAF</span></th><td class="piq-num">8,361,463</td><td class="piq-num">9,373,354</td><td class="piq-num">3,114,648</td><td class="piq-num mk-strong">20,849,466</td><td class="piq-num">8.0 %</td></tr><tr><th scope="row">Hydraulics <span class="mk-caption">HYD</span></th><td class="piq-num">7,227,683</td><td class="piq-num">9,280,944</td><td class="piq-num">1,805,033</td><td class="piq-num mk-strong">18,313,661</td><td class="piq-num">7.0 %</td></tr><tr><th scope="row">Logistics <span class="mk-caption">LOG</span></th><td class="piq-num">8,117,368</td><td class="piq-num">4,613,692</td><td class="piq-num">5,518,021</td><td class="piq-num mk-strong">18,249,082</td><td class="piq-num">7.0 %</td></tr><tr><th scope="row">MRO <span class="mk-caption">MRO</span></th><td class="piq-num">8,033,145</td><td class="piq-num">4,716,004</td><td class="piq-num">3,175,087</td><td class="piq-num mk-strong">15,924,236</td><td class="piq-num">6.1 %</td></tr><tr><th scope="row">IT &amp; services <span class="mk-caption">ITS</span></th><td class="piq-num">11,231,329</td><td class="piq-num">2,336,333</td><td class="piq-num">1,591,264</td><td class="piq-num mk-strong">15,158,927</td><td class="piq-num">5.8 %</td></tr><tr><th scope="row">Coatings &amp; paints <span class="mk-caption">COT</span></th><td class="piq-num">4,710,448</td><td class="piq-num">2,116,363</td><td class="piq-num">3,668,088</td><td class="piq-num mk-strong">10,494,899</td><td class="piq-num">4.0 %</td></tr></tbody>
+<tfoot><tr><th scope="row">Total</th><td class="piq-num mk-strong">130,151,324</td><td class="piq-num mk-strong">74,853,441</td><td class="piq-num mk-strong">54,876,830</td><td class="piq-num mk-strong">259,881,595</td><td class="piq-num">100.0 %</td></tr></tfoot>
+</table></div></section>
+    <section class="mk-section" aria-labelledby="st-h">
+<h2 class="mk-h3" id="st-h">Screen states (specified in docs/design/screen-specs-product.md)</h2>
+<div class="mk-states mk-sp-2">
+  <div class="mk-state" aria-busy="true"><span class="mk-caption">Loading</span><span class="piq-skeleton piq-skeleton--text-lg"></span><span class="piq-skeleton"></span><span class="piq-skeleton piq-skeleton--block"></span></div>
+  <div class="mk-state"><span class="mk-caption">Empty</span><div class="piq-empty"><div class="piq-empty__title">No spend in this selection</div><p class="piq-empty__text">Change the period or clear the plant filter.</p><button class="piq-btn piq-btn--secondary piq-btn--sm" type="button">Clear filters</button></div></div>
+  <div class="mk-state"><span class="mk-caption">Error</span><div class="piq-alert piq-alert--danger" role="alert"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Spend data could not be loaded</strong><p class="mk-small">Try again. If it keeps failing, contact your administrator with correlation ID ⟨runtime value⟩.</p><button class="piq-btn piq-btn--secondary piq-btn--sm" type="button">Try again</button></div></div></div>
+  <div class="mk-state"><span class="mk-caption">Permission denied</span><div class="piq-empty"><svg class="piq-icon piq-icon--lg" aria-hidden="true"><use href="#i-lock"/></svg><div class="piq-empty__title">You do not have access to spend analytics</div><p class="piq-empty__text">Requesters see their own requests only. Ask your Tenant Admin for the Category Manager or Buyer role.</p></div></div>
+</div></section>
+
+  </main>
+</div>
+</body>
+</html>

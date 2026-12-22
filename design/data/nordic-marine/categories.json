@@ -1,0 +1,594 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "tenant": "Nordic Marine Industries GmbH (fictional)",
+    "generator": "tools/gen_demo_data.py",
+    "seed": 20261202,
+    "schema_version": "1.0",
+    "as_of": "2026-11-30",
+    "file": "categories.json",
+    "description": "Two-level category tree with eCl@ss-style codes and classification keywords.",
+    "base_currency": "EUR",
+    "disclaimer": "Fictional demo data. Companies, persons, identifiers and figures are invented; any resemblance to real entities is coincidental.",
+    "record_count": 45
+  },
+  "code_system": "eCl@ss-style codes (illustrative; NOT mapped to an official eCl@ss release)",
+  "categories": [
+    {
+      "id": "STL",
+      "level": 1,
+      "parent_id": null,
+      "code": "36-10-00-00",
+      "name_en": "Steel & plates",
+      "name_de": "Stahl & Bleche",
+      "type": "DIRECT",
+      "category_manager_user_id": "U-011",
+      "typical_lead_time_days": 42
+    },
+    {
+      "id": "PRP",
+      "level": 1,
+      "parent_id": null,
+      "code": "36-20-00-00",
+      "name_en": "Propulsion",
+      "name_de": "Antriebstechnik",
+      "type": "DIRECT",
+      "category_manager_user_id": "U-012",
+      "typical_lead_time_days": 110
+    },
+    {
+      "id": "HYD",
+      "level": 1,
+      "parent_id": null,
+      "code": "36-30-00-00",
+      "name_en": "Hydraulics",
+      "name_de": "Hydraulik",
+      "type": "DIRECT",
+      "category_manager_user_id": "U-012",
+      "typical_lead_time_days": 38
+    },
+    {
+      "id": "ELA",
+      "level": 1,
+      "parent_id": null,
+      "code": "36-40-00-00",
+      "name_en": "Electrical & automation",
+      "name_de": "Elektrotechnik & Automatisierung",
+      "type": "DIRECT",
+      "category_manager_user_id": "U-005",
+      "typical_lead_time_days": 45
+    },
+    {
+      "id": "COT",
+      "level": 1,
+      "parent_id": null,
+      "code": "36-50-00-00",
+      "name_en": "Coatings & paints",
+      "name_de": "Beschichtungen & Farben",
+      "type": "DIRECT",
+      "category_manager_user_id": "U-011",
+      "typical_lead_time_days": 12
+    },
+    {
+      "id": "CAF",
+      "level": 1,
+      "parent_id": null,
+      "code": "36-60-00-00",
+      "name_en": "Castings & forgings",
+      "name_de": "Guss- & Schmiedeteile",
+      "type": "DIRECT",
+      "category_manager_user_id": "U-011",
+      "typical_lead_time_days": 70
+    },
+    {
+      "id": "MRO",
+      "level": 1,
+      "parent_id": null,
+      "code": "39-10-00-00",
+      "name_en": "MRO",
+      "name_de": "MRO (Instandhaltung, Reparatur & Betrieb)",
+      "type": "INDIRECT",
+      "category_manager_user_id": "U-013",
+      "typical_lead_time_days": 6
+    },
+    {
+      "id": "LOG",
+      "level": 1,
+      "parent_id": null,
+      "code": "39-20-00-00",
+      "name_en": "Logistics",
+      "name_de": "Logistik",
+      "type": "INDIRECT",
+      "category_manager_user_id": "U-013",
+      "typical_lead_time_days": 4
+    },
+    {
+      "id": "ITS",
+      "level": 1,
+      "parent_id": null,
+      "code": "39-30-00-00",
+      "name_en": "IT & services",
+      "name_de": "IT & Dienstleistungen",
+      "type": "INDIRECT",
+      "category_manager_user_id": "U-013",
+      "typical_lead_time_days": 18
+    },
+    {
+      "id": "ENG",
+      "level": 1,
+      "parent_id": null,
+      "code": "39-40-00-00",
+      "name_en": "Engineering services",
+      "name_de": "Ingenieurdienstleistungen",
+      "type": "INDIRECT",
+      "category_manager_user_id": "U-005",
+      "typical_lead_time_days": 28
+    },
+    {
+      "id": "STL-01",
+      "level": 2,
+      "parent_id": "STL",
+      "code": "36-10-01-00",
+      "name_en": "Ship plates",
+      "name_de": "Schiffbaubleche",
+      "keywords": [
+        "blech",
+        "plate",
+        "ah36",
+        "s355",
+        "zuschnitt"
+      ]
+    },
+    {
+      "id": "STL-02",
+      "level": 2,
+      "parent_id": "STL",
+      "code": "36-10-02-00",
+      "name_en": "Profiles & bulb flats",
+      "name_de": "Profile & Wulstflachstahl",
+      "keywords": [
+        "profil",
+        "bulb",
+        "wulst",
+        "angle"
+      ]
+    },
+    {
+      "id": "STL-03",
+      "level": 2,
+      "parent_id": "STL",
+      "code": "36-10-03-00",
+      "name_en": "Pipes & tubes",
+      "name_de": "Rohre",
+      "keywords": [
+        "rohr",
+        "pipe",
+        "tube",
+        "nahtlos"
+      ]
+    },
+    {
+      "id": "STL-04",
+      "level": 2,
+      "parent_id": "STL",
+      "code": "36-10-04-00",
+      "name_en": "Stainless & special steel",
+      "name_de": "Edelstahl & Sonderstahl",
+      "keywords": [
+        "duplex",
+        "edelstahl",
+        "stainless"
+      ]
+    },
+    {
+      "id": "PRP-01",
+      "level": 2,
+      "parent_id": "PRP",
+      "code": "36-20-01-00",
+      "name_en": "Main engines & gensets",
+      "name_de": "Hauptmotoren & Aggregate",
+      "keywords": [
+        "motor",
+        "engine",
+        "generator",
+        "aggregat"
+      ]
+    },
+    {
+      "id": "PRP-02",
+      "level": 2,
+      "parent_id": "PRP",
+      "code": "36-20-02-00",
+      "name_en": "Propellers & shafts",
+      "name_de": "Propeller & Wellen",
+      "keywords": [
+        "propeller",
+        "welle",
+        "shaft"
+      ]
+    },
+    {
+      "id": "PRP-03",
+      "level": 2,
+      "parent_id": "PRP",
+      "code": "36-20-03-00",
+      "name_en": "Thrusters",
+      "name_de": "Querstrahlruder",
+      "keywords": [
+        "thruster",
+        "querstrahl"
+      ]
+    },
+    {
+      "id": "PRP-04",
+      "level": 2,
+      "parent_id": "PRP",
+      "code": "36-20-04-00",
+      "name_en": "Gearboxes & couplings",
+      "name_de": "Getriebe & Kupplungen",
+      "keywords": [
+        "getriebe",
+        "gearbox",
+        "kupplung",
+        "coupling"
+      ]
+    },
+    {
+      "id": "HYD-01",
+      "level": 2,
+      "parent_id": "HYD",
+      "code": "36-30-01-00",
+      "name_en": "Pumps & power units",
+      "name_de": "Pumpen & Aggregate",
+      "keywords": [
+        "pump",
+        "pumpe",
+        "power unit"
+      ]
+    },
+    {
+      "id": "HYD-02",
+      "level": 2,
+      "parent_id": "HYD",
+      "code": "36-30-02-00",
+      "name_en": "Cylinders & actuators",
+      "name_de": "Zylinder & Stellantriebe",
+      "keywords": [
+        "zylinder",
+        "cylinder",
+        "actuator",
+        "ruderanlage"
+      ]
+    },
+    {
+      "id": "HYD-03",
+      "level": 2,
+      "parent_id": "HYD",
+      "code": "36-30-03-00",
+      "name_en": "Valves & manifolds",
+      "name_de": "Ventile & Steuerblöcke",
+      "keywords": [
+        "ventil",
+        "valve"
+      ]
+    },
+    {
+      "id": "HYD-04",
+      "level": 2,
+      "parent_id": "HYD",
+      "code": "36-30-04-00",
+      "name_en": "Hoses & fittings",
+      "name_de": "Schläuche & Armaturen",
+      "keywords": [
+        "schlauch",
+        "hose",
+        "fitting"
+      ]
+    },
+    {
+      "id": "ELA-01",
+      "level": 2,
+      "parent_id": "ELA",
+      "code": "36-40-01-00",
+      "name_en": "Switchboards & drives",
+      "name_de": "Schaltanlagen & Antriebe",
+      "keywords": [
+        "schaltanlage",
+        "switchboard",
+        "umrichter",
+        "converter"
+      ]
+    },
+    {
+      "id": "ELA-02",
+      "level": 2,
+      "parent_id": "ELA",
+      "code": "36-40-02-00",
+      "name_en": "Cables & wiring",
+      "name_de": "Kabel & Leitungen",
+      "keywords": [
+        "kabel",
+        "cable",
+        "leitung"
+      ]
+    },
+    {
+      "id": "ELA-03",
+      "level": 2,
+      "parent_id": "ELA",
+      "code": "36-40-03-00",
+      "name_en": "Automation & control",
+      "name_de": "Automatisierung & Steuerung",
+      "keywords": [
+        "sps",
+        "plc",
+        "automation",
+        "baugruppe"
+      ]
+    },
+    {
+      "id": "ELA-04",
+      "level": 2,
+      "parent_id": "ELA",
+      "code": "36-40-04-00",
+      "name_en": "Navigation & communication",
+      "name_de": "Navigation & Kommunikation",
+      "keywords": [
+        "radar",
+        "navigation",
+        "alarm"
+      ]
+    },
+    {
+      "id": "COT-01",
+      "level": 2,
+      "parent_id": "COT",
+      "code": "36-50-01-00",
+      "name_en": "Anticorrosive coatings",
+      "name_de": "Korrosionsschutz",
+      "keywords": [
+        "grundierung",
+        "primer",
+        "epoxid",
+        "epoxy"
+      ]
+    },
+    {
+      "id": "COT-02",
+      "level": 2,
+      "parent_id": "COT",
+      "code": "36-50-02-00",
+      "name_en": "Antifouling",
+      "name_de": "Antifouling",
+      "keywords": [
+        "antifouling"
+      ]
+    },
+    {
+      "id": "COT-03",
+      "level": 2,
+      "parent_id": "COT",
+      "code": "36-50-03-00",
+      "name_en": "Surface preparation",
+      "name_de": "Oberflächenvorbereitung",
+      "keywords": [
+        "strahlmittel",
+        "abrasive",
+        "verdünnung",
+        "thinner"
+      ]
+    },
+    {
+      "id": "CAF-01",
+      "level": 2,
+      "parent_id": "CAF",
+      "code": "36-60-01-00",
+      "name_en": "Steel castings",
+      "name_de": "Stahlguss",
+      "keywords": [
+        "guss",
+        "casting"
+      ]
+    },
+    {
+      "id": "CAF-02",
+      "level": 2,
+      "parent_id": "CAF",
+      "code": "36-60-02-00",
+      "name_en": "Forgings",
+      "name_de": "Schmiedeteile",
+      "keywords": [
+        "geschmiedet",
+        "forged",
+        "schmiede",
+        "flansch"
+      ]
+    },
+    {
+      "id": "CAF-03",
+      "level": 2,
+      "parent_id": "CAF",
+      "code": "36-60-03-00",
+      "name_en": "Non-ferrous castings",
+      "name_de": "NE-Metallguss",
+      "keywords": [
+        "bronze"
+      ]
+    },
+    {
+      "id": "MRO-01",
+      "level": 2,
+      "parent_id": "MRO",
+      "code": "39-10-01-00",
+      "name_en": "Tools & consumables",
+      "name_de": "Werkzeuge & Verbrauchsmaterial",
+      "keywords": [
+        "schweißdraht",
+        "welding wire",
+        "trennscheibe",
+        "grinding"
+      ]
+    },
+    {
+      "id": "MRO-02",
+      "level": 2,
+      "parent_id": "MRO",
+      "code": "39-10-02-00",
+      "name_en": "Spare parts",
+      "name_de": "Ersatzteile",
+      "keywords": [
+        "lager",
+        "bearing",
+        "dichtung",
+        "seal",
+        "ersatzteil"
+      ]
+    },
+    {
+      "id": "MRO-03",
+      "level": 2,
+      "parent_id": "MRO",
+      "code": "39-10-03-00",
+      "name_en": "PPE & safety",
+      "name_de": "PSA & Arbeitssicherheit",
+      "keywords": [
+        "handschuh",
+        "brille",
+        "helm",
+        "ppe",
+        "schutz"
+      ]
+    },
+    {
+      "id": "MRO-04",
+      "level": 2,
+      "parent_id": "MRO",
+      "code": "39-10-04-00",
+      "name_en": "Facility services",
+      "name_de": "Facility-Services",
+      "keywords": [
+        "kraninspektion",
+        "facility"
+      ]
+    },
+    {
+      "id": "LOG-01",
+      "level": 2,
+      "parent_id": "LOG",
+      "code": "39-20-01-00",
+      "name_en": "Road freight",
+      "name_de": "Straßentransport",
+      "keywords": [
+        "fahrt",
+        "ftl",
+        "transport",
+        "lkw"
+      ]
+    },
+    {
+      "id": "LOG-02",
+      "level": 2,
+      "parent_id": "LOG",
+      "code": "39-20-02-00",
+      "name_en": "Sea freight",
+      "name_de": "Seefracht",
+      "keywords": [
+        "container",
+        "seefracht"
+      ]
+    },
+    {
+      "id": "LOG-03",
+      "level": 2,
+      "parent_id": "LOG",
+      "code": "39-20-03-00",
+      "name_en": "Warehousing",
+      "name_de": "Lagerung",
+      "keywords": [
+        "lager",
+        "storage",
+        "pallet"
+      ]
+    },
+    {
+      "id": "ITS-01",
+      "level": 2,
+      "parent_id": "ITS",
+      "code": "39-30-01-00",
+      "name_en": "Software & licences",
+      "name_de": "Software & Lizenzen",
+      "keywords": [
+        "lizenz",
+        "licence",
+        "software"
+      ]
+    },
+    {
+      "id": "ITS-02",
+      "level": 2,
+      "parent_id": "ITS",
+      "code": "39-30-02-00",
+      "name_en": "Hardware",
+      "name_de": "Hardware",
+      "keywords": [
+        "laptop",
+        "workstation",
+        "tablet",
+        "hardware"
+      ]
+    },
+    {
+      "id": "ITS-03",
+      "level": 2,
+      "parent_id": "ITS",
+      "code": "39-30-03-00",
+      "name_en": "IT services",
+      "name_de": "IT-Dienstleistungen",
+      "keywords": [
+        "support",
+        "service desk",
+        "netzwerk"
+      ]
+    },
+    {
+      "id": "ENG-01",
+      "level": 2,
+      "parent_id": "ENG",
+      "code": "39-40-01-00",
+      "name_en": "Ship design",
+      "name_de": "Schiffsentwurf",
+      "keywords": [
+        "design",
+        "entwurf",
+        "engineer"
+      ]
+    },
+    {
+      "id": "ENG-02",
+      "level": 2,
+      "parent_id": "ENG",
+      "code": "39-40-02-00",
+      "name_en": "Calculation & class approval support",
+      "name_de": "Berechnung & Klassenzulassung",
+      "keywords": [
+        "fem",
+        "berechnung",
+        "class approval"
+      ]
+    },
+    {
+      "id": "ENG-03",
+      "level": 2,
+      "parent_id": "ENG",
+      "code": "39-40-03-00",
+      "name_en": "Testing & inspection",
+      "name_de": "Prüfung & Inspektion",
+      "keywords": [
+        "prüfung",
+        "ultraschall",
+        "ndt",
+        "inspection"
+      ]
+    }
+  ]
+}

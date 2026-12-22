@@ -1,0 +1,1241 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "tenant": "Nordic Marine Industries GmbH (fictional)",
+    "generator": "tools/gen_demo_data.py",
+    "seed": 20261202,
+    "schema_version": "1.0",
+    "as_of": "2026-11-30",
+    "file": "kpis.json",
+    "description": "Computed KPI values, targets, RAG status and 12-month trend.",
+    "base_currency": "EUR",
+    "disclaimer": "Fictional demo data. Companies, persons, identifiers and figures are invented; any resemblance to real entities is coincidental.",
+    "record_count": 21
+  },
+  "as_of": "2026-11-30",
+  "fiscal_year": "FY2026 (calendar year)",
+  "rag_rule": "higher_is_better: GREEN >= target, AMBER >= target - tolerance, else RED; lower_is_better mirrored; neutral -> INFO",
+  "kpis": [
+    {
+      "id": "KPI-001",
+      "name_en": "Addressable spend",
+      "name_de": "Beeinflussbares Einkaufsvolumen",
+      "unit": "EUR",
+      "display_format": "currency_compact",
+      "polarity": "neutral",
+      "target": 262912500,
+      "amber_tolerance": 0,
+      "value": 259881595,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 250579618,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": 9301977,
+      "trend_direction": "UP",
+      "status": "INFO",
+      "by_plant": {
+        "PL-KIE": 130151324,
+        "PL-ROS": 74853441,
+        "PL-GDN": 54876830
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 20670982
+        },
+        {
+          "month": "2026-01",
+          "value": 21578654
+        },
+        {
+          "month": "2026-02",
+          "value": 23126180
+        },
+        {
+          "month": "2026-03",
+          "value": 24690633
+        },
+        {
+          "month": "2026-04",
+          "value": 24614983
+        },
+        {
+          "month": "2026-05",
+          "value": 23567738
+        },
+        {
+          "month": "2026-06",
+          "value": 23956960
+        },
+        {
+          "month": "2026-07",
+          "value": 21988279
+        },
+        {
+          "month": "2026-08",
+          "value": 19652819
+        },
+        {
+          "month": "2026-09",
+          "value": 26430304
+        },
+        {
+          "month": "2026-10",
+          "value": 24770223
+        },
+        {
+          "month": "2026-11",
+          "value": 25504822
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-10",
+      "source_files": [
+        "spend_monthly.json"
+      ]
+    },
+    {
+      "id": "KPI-002",
+      "name_en": "Spend under management",
+      "name_de": "Gesteuertes Einkaufsvolumen (Spend under Management)",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 85,
+      "amber_tolerance": 5,
+      "value": 75.6,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 75.4,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": 0.2,
+      "trend_direction": "STABLE",
+      "status": "RED",
+      "by_plant": {
+        "PL-KIE": 75.6,
+        "PL-ROS": 75.4,
+        "PL-GDN": 75.9
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 75.2
+        },
+        {
+          "month": "2026-01",
+          "value": 75.9
+        },
+        {
+          "month": "2026-02",
+          "value": 75.8
+        },
+        {
+          "month": "2026-03",
+          "value": 75.9
+        },
+        {
+          "month": "2026-04",
+          "value": 75.8
+        },
+        {
+          "month": "2026-05",
+          "value": 75.8
+        },
+        {
+          "month": "2026-06",
+          "value": 75.3
+        },
+        {
+          "month": "2026-07",
+          "value": 75.3
+        },
+        {
+          "month": "2026-08",
+          "value": 75.3
+        },
+        {
+          "month": "2026-09",
+          "value": 75.3
+        },
+        {
+          "month": "2026-10",
+          "value": 75.5
+        },
+        {
+          "month": "2026-11",
+          "value": 75.5
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-01",
+      "source_files": [
+        "spend_monthly.json"
+      ]
+    },
+    {
+      "id": "KPI-003",
+      "name_en": "Contract coverage %",
+      "name_de": "Vertragsabdeckung",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 70,
+      "amber_tolerance": 5,
+      "value": 65.0,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 55.8,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": 9.2,
+      "trend_direction": "IMPROVING",
+      "status": "AMBER",
+      "by_plant": {
+        "PL-KIE": 65.0,
+        "PL-ROS": 63.3,
+        "PL-GDN": 67.3
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 59.5
+        },
+        {
+          "month": "2026-01",
+          "value": 60.3
+        },
+        {
+          "month": "2026-02",
+          "value": 60.6
+        },
+        {
+          "month": "2026-03",
+          "value": 60.1
+        },
+        {
+          "month": "2026-04",
+          "value": 60.4
+        },
+        {
+          "month": "2026-05",
+          "value": 60.2
+        },
+        {
+          "month": "2026-06",
+          "value": 69.9
+        },
+        {
+          "month": "2026-07",
+          "value": 69.9
+        },
+        {
+          "month": "2026-08",
+          "value": 69.9
+        },
+        {
+          "month": "2026-09",
+          "value": 69.3
+        },
+        {
+          "month": "2026-10",
+          "value": 67.3
+        },
+        {
+          "month": "2026-11",
+          "value": 67.2
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-04",
+      "source_files": [
+        "spend_monthly.json",
+        "contracts.json"
+      ]
+    },
+    {
+      "id": "KPI-004",
+      "name_en": "Maverick spend %",
+      "name_de": "Maverick-Buying-Quote",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "lower_is_better",
+      "target": 4.0,
+      "amber_tolerance": 1.0,
+      "value": 4.2,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 5.0,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": -0.8,
+      "trend_direction": "IMPROVING",
+      "status": "AMBER",
+      "by_plant": {
+        "PL-KIE": 4.5,
+        "PL-ROS": 4.0,
+        "PL-GDN": 3.8
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 4.8
+        },
+        {
+          "month": "2026-01",
+          "value": 4.7
+        },
+        {
+          "month": "2026-02",
+          "value": 4.4
+        },
+        {
+          "month": "2026-03",
+          "value": 4.3
+        },
+        {
+          "month": "2026-04",
+          "value": 4.5
+        },
+        {
+          "month": "2026-05",
+          "value": 4.2
+        },
+        {
+          "month": "2026-06",
+          "value": 4.3
+        },
+        {
+          "month": "2026-07",
+          "value": 4.1
+        },
+        {
+          "month": "2026-08",
+          "value": 4.1
+        },
+        {
+          "month": "2026-09",
+          "value": 4.0
+        },
+        {
+          "month": "2026-10",
+          "value": 4.1
+        },
+        {
+          "month": "2026-11",
+          "value": 3.9
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-01",
+      "source_files": [
+        "spend_monthly.json"
+      ]
+    },
+    {
+      "id": "KPI-005",
+      "name_en": "PO compliance",
+      "name_de": "Bestellquote (Spend mit Bestellung)",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 95,
+      "amber_tolerance": 2,
+      "value": 93.2,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 91.8,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": 1.4,
+      "trend_direction": "IMPROVING",
+      "status": "AMBER",
+      "by_plant": {
+        "PL-KIE": 92.4,
+        "PL-ROS": 94.0,
+        "PL-GDN": 94.0
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 92.4
+        },
+        {
+          "month": "2026-01",
+          "value": 92.5
+        },
+        {
+          "month": "2026-02",
+          "value": 92.5
+        },
+        {
+          "month": "2026-03",
+          "value": 93.4
+        },
+        {
+          "month": "2026-04",
+          "value": 92.8
+        },
+        {
+          "month": "2026-05",
+          "value": 93.2
+        },
+        {
+          "month": "2026-06",
+          "value": 93.4
+        },
+        {
+          "month": "2026-07",
+          "value": 93.0
+        },
+        {
+          "month": "2026-08",
+          "value": 93.2
+        },
+        {
+          "month": "2026-09",
+          "value": 93.8
+        },
+        {
+          "month": "2026-10",
+          "value": 93.7
+        },
+        {
+          "month": "2026-11",
+          "value": 93.5
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-07",
+      "source_files": [
+        "spend_monthly.json"
+      ]
+    },
+    {
+      "id": "KPI-006",
+      "name_en": "Realised savings",
+      "name_de": "Realisierte Einsparungen",
+      "unit": "EUR",
+      "display_format": "currency_compact",
+      "polarity": "higher_is_better",
+      "target": 6216160,
+      "amber_tolerance": 621616,
+      "value": 4560161,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 3673628,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": 886533,
+      "trend_direction": "IMPROVING",
+      "status": "RED",
+      "by_plant": {
+        "PL-KIE": 2277050,
+        "PL-ROS": 1290246,
+        "PL-GDN": 992864
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 326211
+        },
+        {
+          "month": "2026-01",
+          "value": 348007
+        },
+        {
+          "month": "2026-02",
+          "value": 373265
+        },
+        {
+          "month": "2026-03",
+          "value": 396470
+        },
+        {
+          "month": "2026-04",
+          "value": 396380
+        },
+        {
+          "month": "2026-05",
+          "value": 378662
+        },
+        {
+          "month": "2026-06",
+          "value": 457182
+        },
+        {
+          "month": "2026-07",
+          "value": 420362
+        },
+        {
+          "month": "2026-08",
+          "value": 375358
+        },
+        {
+          "month": "2026-09",
+          "value": 506705
+        },
+        {
+          "month": "2026-10",
+          "value": 447695
+        },
+        {
+          "month": "2026-11",
+          "value": 460078
+        }
+      ],
+      "trend_note": null,
+      "value_label": {
+        "code": "CALCULATED_NOT_FINANCE_VALIDATED",
+        "rule": "PRD v1.1 M-03",
+        "en": "calculated, not finance-validated",
+        "de": "berechnet, nicht vom Controlling validiert",
+        "detail": "Computed from contract price deltas; no finance_controller validation workflow exists yet (FR-PCM-002, planned Phase 8; PRD M-03)."
+      },
+      "owner_persona": "P-01",
+      "source_files": [
+        "spend_monthly.json",
+        "contracts.json"
+      ]
+    },
+    {
+      "id": "KPI-007",
+      "name_en": "Savings realisation rate",
+      "name_de": "Realisierungsquote Einsparungen",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 90,
+      "amber_tolerance": 5,
+      "value": 90.0,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 86.3,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": 3.7,
+      "trend_direction": "IMPROVING",
+      "status": "GREEN",
+      "by_plant": {
+        "PL-KIE": 87.9,
+        "PL-ROS": 90.4,
+        "PL-GDN": 94.5
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 78.5
+        },
+        {
+          "month": "2026-01",
+          "value": 83.7
+        },
+        {
+          "month": "2026-02",
+          "value": 89.8
+        },
+        {
+          "month": "2026-03",
+          "value": 95.4
+        },
+        {
+          "month": "2026-04",
+          "value": 95.3
+        },
+        {
+          "month": "2026-05",
+          "value": 91.1
+        },
+        {
+          "month": "2026-06",
+          "value": 90.3
+        },
+        {
+          "month": "2026-07",
+          "value": 83.1
+        },
+        {
+          "month": "2026-08",
+          "value": 74.2
+        },
+        {
+          "month": "2026-09",
+          "value": 100.7
+        },
+        {
+          "month": "2026-10",
+          "value": 92.5
+        },
+        {
+          "month": "2026-11",
+          "value": 95.1
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-07",
+      "source_files": [
+        "spend_monthly.json",
+        "contracts.json"
+      ]
+    },
+    {
+      "id": "KPI-008",
+      "name_en": "PO cycle time",
+      "name_de": "Bestelldurchlaufzeit",
+      "unit": "days",
+      "display_format": "days_1",
+      "polarity": "lower_is_better",
+      "target": 7,
+      "amber_tolerance": 2,
+      "value": 12.0,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": null,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "RED",
+      "by_plant": {
+        "PL-KIE": 12,
+        "PL-ROS": 12.0,
+        "PL-GDN": 10
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": null
+        },
+        {
+          "month": "2026-01",
+          "value": null
+        },
+        {
+          "month": "2026-02",
+          "value": null
+        },
+        {
+          "month": "2026-03",
+          "value": null
+        },
+        {
+          "month": "2026-04",
+          "value": null
+        },
+        {
+          "month": "2026-05",
+          "value": null
+        },
+        {
+          "month": "2026-06",
+          "value": 15
+        },
+        {
+          "month": "2026-07",
+          "value": 9
+        },
+        {
+          "month": "2026-08",
+          "value": 11.0
+        },
+        {
+          "month": "2026-09",
+          "value": 11.5
+        },
+        {
+          "month": "2026-10",
+          "value": 12
+        },
+        {
+          "month": "2026-11",
+          "value": 14
+        }
+      ],
+      "trend_note": null,
+      "value_label": {
+        "code": "DEMO_APPROXIMATION",
+        "rule": "PRD v1.1 M-02",
+        "en": "demo approximation",
+        "de": "Demo-Näherung",
+        "detail": "Demo POs have no release timestamp: PO creation date used as flagged fallback for all 62 converted requisitions in the period."
+      },
+      "owner_persona": "P-03",
+      "source_files": [
+        "requisitions.json",
+        "purchase_orders.json"
+      ]
+    },
+    {
+      "id": "KPI-009",
+      "name_en": "On-time delivery %",
+      "name_de": "Liefertermintreue",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 92,
+      "amber_tolerance": 3,
+      "value": 91.4,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 90.1,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": 1.3,
+      "trend_direction": "IMPROVING",
+      "status": "AMBER",
+      "by_plant": {
+        "PL-KIE": 91.6,
+        "PL-ROS": 90.8,
+        "PL-GDN": 91.8
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 90.9
+        },
+        {
+          "month": "2026-01",
+          "value": 85.7
+        },
+        {
+          "month": "2026-02",
+          "value": 93.2
+        },
+        {
+          "month": "2026-03",
+          "value": 94.0
+        },
+        {
+          "month": "2026-04",
+          "value": 92.6
+        },
+        {
+          "month": "2026-05",
+          "value": 94.4
+        },
+        {
+          "month": "2026-06",
+          "value": 93.0
+        },
+        {
+          "month": "2026-07",
+          "value": 93.5
+        },
+        {
+          "month": "2026-08",
+          "value": 90.4
+        },
+        {
+          "month": "2026-09",
+          "value": 85.3
+        },
+        {
+          "month": "2026-10",
+          "value": 85.2
+        },
+        {
+          "month": "2026-11",
+          "value": 95.9
+        }
+      ],
+      "trend_note": null,
+      "value_label": {
+        "code": "DEMO_APPROXIMATION",
+        "rule": "PRD v1.1 M-01",
+        "en": "demo approximation",
+        "de": "Demo-Näherung",
+        "detail": "Demo has no supplier confirmation dates: confirmed date approximated as requested date + 2 days; tolerance 0 days (tenant default)."
+      },
+      "owner_persona": "P-05",
+      "source_files": [
+        "purchase_orders.json"
+      ]
+    },
+    {
+      "id": "KPI-010",
+      "name_en": "Supplier quality ppm",
+      "name_de": "Lieferantenqualität (ppm)",
+      "unit": "ppm",
+      "display_format": "integer",
+      "polarity": "lower_is_better",
+      "target": 400,
+      "amber_tolerance": 100,
+      "value": 371,
+      "secondary": null,
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "GREEN",
+      "by_plant": null,
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-05",
+      "source_files": [
+        "suppliers.json"
+      ]
+    },
+    {
+      "id": "KPI-011",
+      "name_en": "Invoice first-time-match rate",
+      "name_de": "First-Time-Match-Quote",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 85,
+      "amber_tolerance": 5,
+      "value": 78.5,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 79.0,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": -0.5,
+      "trend_direction": "STABLE",
+      "status": "RED",
+      "by_plant": {
+        "PL-KIE": 78.9,
+        "PL-ROS": 80.7,
+        "PL-GDN": 74.6
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 81.0
+        },
+        {
+          "month": "2026-01",
+          "value": 68.2
+        },
+        {
+          "month": "2026-02",
+          "value": 80.0
+        },
+        {
+          "month": "2026-03",
+          "value": 81.2
+        },
+        {
+          "month": "2026-04",
+          "value": 91.3
+        },
+        {
+          "month": "2026-05",
+          "value": 82.8
+        },
+        {
+          "month": "2026-06",
+          "value": 75.9
+        },
+        {
+          "month": "2026-07",
+          "value": 76.0
+        },
+        {
+          "month": "2026-08",
+          "value": 87.5
+        },
+        {
+          "month": "2026-09",
+          "value": 75.9
+        },
+        {
+          "month": "2026-10",
+          "value": 83.9
+        },
+        {
+          "month": "2026-11",
+          "value": 61.3
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-07",
+      "source_files": [
+        "invoices.json"
+      ]
+    },
+    {
+      "id": "KPI-012",
+      "name_en": "Payment-term compliance %",
+      "name_de": "Zahlungszieltreue",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 95,
+      "amber_tolerance": 3,
+      "value": 89.5,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 91.3,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": -1.8,
+      "trend_direction": "WORSENING",
+      "status": "RED",
+      "by_plant": {
+        "PL-KIE": 90.9,
+        "PL-ROS": 89.4,
+        "PL-GDN": 86.2
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 76.2
+        },
+        {
+          "month": "2026-01",
+          "value": 85.2
+        },
+        {
+          "month": "2026-02",
+          "value": 94.4
+        },
+        {
+          "month": "2026-03",
+          "value": 85.7
+        },
+        {
+          "month": "2026-04",
+          "value": 85.3
+        },
+        {
+          "month": "2026-05",
+          "value": 92.0
+        },
+        {
+          "month": "2026-06",
+          "value": 96.4
+        },
+        {
+          "month": "2026-07",
+          "value": 90.3
+        },
+        {
+          "month": "2026-08",
+          "value": 96.2
+        },
+        {
+          "month": "2026-09",
+          "value": 81.5
+        },
+        {
+          "month": "2026-10",
+          "value": 87.9
+        },
+        {
+          "month": "2026-11",
+          "value": 91.3
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-07",
+      "source_files": [
+        "invoices.json"
+      ]
+    },
+    {
+      "id": "KPI-013",
+      "name_en": "Invoice processing time",
+      "name_de": "Rechnungsdurchlaufzeit",
+      "unit": "days",
+      "display_format": "days_1",
+      "polarity": "lower_is_better",
+      "target": 5,
+      "amber_tolerance": 1.5,
+      "value": 4.5,
+      "secondary": null,
+      "period": "FY2026 YTD (2026-01-01..2026-11-30)",
+      "comparison_value": 4.4,
+      "comparison_period": "FY2025 same period (2025-01-01..2025-11-30)",
+      "delta": 0.1,
+      "trend_direction": "WORSENING",
+      "status": "GREEN",
+      "by_plant": {
+        "PL-KIE": 4.6,
+        "PL-ROS": 4.0,
+        "PL-GDN": 4.9
+      },
+      "trend": [
+        {
+          "month": "2025-12",
+          "value": 5.0
+        },
+        {
+          "month": "2026-01",
+          "value": 4.7
+        },
+        {
+          "month": "2026-02",
+          "value": 5.2
+        },
+        {
+          "month": "2026-03",
+          "value": 4.6
+        },
+        {
+          "month": "2026-04",
+          "value": 4.1
+        },
+        {
+          "month": "2026-05",
+          "value": 4.4
+        },
+        {
+          "month": "2026-06",
+          "value": 4.0
+        },
+        {
+          "month": "2026-07",
+          "value": 4.1
+        },
+        {
+          "month": "2026-08",
+          "value": 4.4
+        },
+        {
+          "month": "2026-09",
+          "value": 4.2
+        },
+        {
+          "month": "2026-10",
+          "value": 5.4
+        },
+        {
+          "month": "2026-11",
+          "value": 3.9
+        }
+      ],
+      "trend_note": null,
+      "value_label": null,
+      "owner_persona": "P-07",
+      "source_files": [
+        "invoices.json"
+      ]
+    },
+    {
+      "id": "KPI-014",
+      "name_en": "Open invoice exceptions",
+      "name_de": "Offene Rechnungsklärungsfälle",
+      "unit": "count",
+      "display_format": "integer",
+      "polarity": "lower_is_better",
+      "target": 10,
+      "amber_tolerance": 5,
+      "value": 20,
+      "secondary": {
+        "label": "open_value_eur",
+        "value": 3790090
+      },
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "RED",
+      "by_plant": {
+        "PL-KIE": 10,
+        "PL-ROS": 6,
+        "PL-GDN": 4
+      },
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-03",
+      "source_files": [
+        "invoices.json"
+      ]
+    },
+    {
+      "id": "KPI-015",
+      "name_en": "Pending approval age",
+      "name_de": "Durchschnittsalter offener Freigaben",
+      "unit": "days",
+      "display_format": "days_1",
+      "polarity": "lower_is_better",
+      "target": 3,
+      "amber_tolerance": 2,
+      "value": 5.0,
+      "secondary": {
+        "label": "pending_count",
+        "value": 28
+      },
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "AMBER",
+      "by_plant": {
+        "PL-KIE": 4.8,
+        "PL-ROS": 4.6,
+        "PL-GDN": 5.8
+      },
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-01",
+      "source_files": [
+        "requisitions.json"
+      ]
+    },
+    {
+      "id": "KPI-016",
+      "name_en": "Contracts expiring within 90 days",
+      "name_de": "Auslaufende Verträge (90 Tage)",
+      "unit": "count",
+      "display_format": "integer",
+      "polarity": "lower_is_better",
+      "target": 3,
+      "amber_tolerance": 2,
+      "value": 5,
+      "secondary": {
+        "label": "annual_value_eur",
+        "value": 27268186
+      },
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "AMBER",
+      "by_plant": null,
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-04",
+      "source_files": [
+        "contracts.json"
+      ]
+    },
+    {
+      "id": "KPI-017",
+      "name_en": "High-risk supplier spend share",
+      "name_de": "Spend-Anteil Hochrisiko-Lieferanten",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "lower_is_better",
+      "target": 5,
+      "amber_tolerance": 3,
+      "value": 5.3,
+      "secondary": null,
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "AMBER",
+      "by_plant": null,
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-05",
+      "source_files": [
+        "suppliers.json"
+      ]
+    },
+    {
+      "id": "KPI-018",
+      "name_en": "ESG score (spend-weighted)",
+      "name_de": "ESG-Score (spendgewichtet)",
+      "unit": "score",
+      "display_format": "decimal_1",
+      "polarity": "higher_is_better",
+      "target": 65,
+      "amber_tolerance": 5,
+      "value": 63.9,
+      "secondary": null,
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "AMBER",
+      "by_plant": null,
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-05",
+      "source_files": [
+        "suppliers.json"
+      ]
+    },
+    {
+      "id": "KPI-019",
+      "name_en": "ESG assessment coverage",
+      "name_de": "ESG-Bewertungsabdeckung",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 90,
+      "amber_tolerance": 5,
+      "value": 94.0,
+      "secondary": null,
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "GREEN",
+      "by_plant": null,
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-05",
+      "source_files": [
+        "suppliers.json"
+      ]
+    },
+    {
+      "id": "KPI-020",
+      "name_en": "Data quality score",
+      "name_de": "Datenqualitätsindex",
+      "unit": "%",
+      "display_format": "percent_2",
+      "polarity": "higher_is_better",
+      "target": 98,
+      "amber_tolerance": 1,
+      "value": 98.78,
+      "secondary": null,
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "GREEN",
+      "by_plant": null,
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-08",
+      "source_files": [
+        "dq_issues.json"
+      ]
+    },
+    {
+      "id": "KPI-021",
+      "name_en": "Integration run success rate (MOCK)",
+      "name_de": "Erfolgsquote Integrationsläufe (MOCK)",
+      "unit": "%",
+      "display_format": "percent_1",
+      "polarity": "higher_is_better",
+      "target": 99,
+      "amber_tolerance": 1,
+      "value": 99.0,
+      "secondary": null,
+      "period": "Snapshot as of 2026-11-30",
+      "comparison_value": null,
+      "comparison_period": null,
+      "delta": null,
+      "trend_direction": "N/A",
+      "status": "GREEN",
+      "by_plant": null,
+      "trend": [],
+      "trend_note": "Snapshot KPI: no monthly history in the demo dataset",
+      "value_label": null,
+      "owner_persona": "P-08",
+      "source_files": [
+        "integration_runs.json"
+      ]
+    }
+  ]
+}

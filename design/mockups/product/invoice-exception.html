@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice IV-100556 · ProcureIQ · P1-008 mockup</title>
+<!-- Design artifact (Phase 1, P1-008). Static, self-contained: no scripts, no CDNs, fonts or images, no style attributes.
+     Strings are hard-coded for review; the product reads all strings from i18n catalogs (de/en).
+     All figures come from design/data/nordic-marine/*.json (commit 853bd14). Elements with data-src are checked by the P1-008 trace script. -->
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="product.css">
+</head>
+<body>
+<svg class="piq-sr-only" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="piq-logomark" viewBox="0 0 48 48">
+      <rect class="lg-bg" width="48" height="48" rx="12"/>
+      <path class="lg-fg" d="M16 36V12h10a8 8 0 0 1 0 16h-4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="lg-node" cx="26" cy="20" r="2.75"/>
+      <path class="lg-layer" d="M24 36h9" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.75v.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.25"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4.5l8 6.5V20h-5.5v-5h-5v5H4z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.5l2 10.5h10.5l2-7.5H7"/><circle cx="9.5" cy="19" r="1.25"/><circle cx="17" cy="19" r="1.25"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3.5 20V10l5 3V10l5 3V5h4l1 15z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v4M15 3.5v4M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0zM12 16.5v4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5h12l2.5 8.5V19h-17z"/><path d="M3.5 13.5H9l1 2h4l1-2h5.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 3 3v6.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M16 14a4.5 4.5 0 0 1 4.5 4.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </defs>
+</svg>
+<a class="piq-skip-link" href="#main">Skip to content</a>
+<div class="mk-annot" role="note"><strong>Static design mockup · P1-008</strong> · not a running product · capability labels show the IA target label (P1-004), not current build status · every figure is read from the committed synthetic dataset</div>
+<div class="piq-app">
+  <header class="piq-topbar">
+    <a class="piq-topbar__brand" href="#"><svg width="28" height="28" aria-hidden="true"><use href="#piq-logomark"/></svg>ProcureIQ</a>
+    <span class="piq-topbar__tenant">Nordic Marine Industries GmbH</span>
+    <span class="piq-demo-marker mk-topbar-marker"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data</span>
+    <span class="piq-spacer"></span>
+    <div class="piq-topbar__search" role="search"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-search"/></svg><label class="piq-sr-only" for="gs">Search suppliers, POs, invoices (Ctrl+K)</label><input id="gs" placeholder="Search suppliers, POs, invoices (Ctrl+K)"></div>
+    <button class="piq-topbar__icon-btn" type="button" aria-label="Notifications"><svg class="piq-icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    <span class="piq-avatar piq-avatar--sm mk-avatar-chrome" role="img" aria-label="Signed in as Sabine Reuter (FIN)">SR</span>
+    <button class="piq-btn piq-btn--ghost piq-btn--sm mk-avatar-chrome" type="button">Sign out</button>
+  </header>
+  <nav class="piq-sidenav" aria-label="Main">
+    <div class="piq-sidenav__section piq-overline">Workspace</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-home"/></svg><span class="piq-sidenav__label">Home</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-inbox"/></svg><span class="piq-sidenav__label">Inbox</span></a><div class="piq-sidenav__section piq-overline">Source-to-Pay</div><a class="piq-sidenav__item" href="#" aria-current="page"><svg class="piq-icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="piq-sidenav__label">Procurement</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-factory"/></svg><span class="piq-sidenav__label">Suppliers</span></a><div class="piq-sidenav__section piq-overline">Insights</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Spend analytics</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-target"/></svg><span class="piq-sidenav__label">KPIs</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-spark"/></svg><span class="piq-sidenav__label">AI intelligence</span></a><div class="piq-sidenav__section piq-overline">Data &amp; integrations</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-plug"/></svg><span class="piq-sidenav__label">Integration center</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-db"/></svg><span class="piq-sidenav__label">ETL &amp; data quality</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="piq-sidenav__label">Power BI</span><span class="piq-badge piq-badge--warning">MOCK</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-flow"/></svg><span class="piq-sidenav__label">Power Automate</span><span class="piq-badge piq-badge--warning">MOCK</span></a><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-db"/></svg><span class="piq-sidenav__label">SAP</span><span class="piq-badge piq-badge--warning">MOCK</span></a><div class="piq-sidenav__section piq-overline">Administration</div><a class="piq-sidenav__item" href="#"><svg class="piq-icon" aria-hidden="true"><use href="#i-shield"/></svg><span class="piq-sidenav__label">Security &amp; admin</span></a>
+  </nav>
+  <main class="piq-app__main" id="main" tabindex="-1">
+    <div class="piq-demo-banner"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg>Demo data · fictional tenant Nordic Marine Industries GmbH, synthetic figures (design/data/nordic-marine, commit 853bd14)</div>
+    <nav class="piq-breadcrumbs mk-sp-4" aria-label="Breadcrumb"><ol><li><a href="#">Procurement</a></li><li><a href="#">Invoices</a></li><li><span aria-current="page">IV-100556</span></li></ol></nav>
+
+    <div class="piq-page-header mk-sp-2">
+      <div class="piq-page-header__text">
+        <h1 class="piq-page-header__title">Invoice IV-100556 · Brinewald Stahlhandel GmbH <span class="piq-capability piq-capability--live">Live</span></h1>
+        <p class="piq-page-header__subtitle"><span class="piq-row"><span class="piq-status piq-status--danger">Exception · price variance</span><span>Supplier invoice BS-26-1404</span><span>SAP doc 5105610556</span><span class="piq-badge piq-badge--warning">MOCK</span><span>· Due 22 Dec 2026 (22 days after 30 Nov 2026)</span></span></p>
+      </div>
+      <div class="piq-page-header__actions"><button class="piq-btn piq-btn--secondary" type="button"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-file"/></svg>View invoice PDF</button></div>
+    </div>
+    <nav class="piq-tabs mk-tabs-nav" aria-label="Invoice">
+      <a class="piq-tab" href="#" aria-current="page">Three-way match</a><a class="piq-tab" href="#">Invoice data</a><a class="piq-tab" href="#">Payment</a><a class="piq-tab" href="#inv-hist">History</a>
+    </nav>
+    <div class="mk-split mk-split--wide-aside">
+      <div class="piq-stack">
+        <section class="piq-card" aria-labelledby="m-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="m-h">Three-way match</h2><span class="piq-spacer"></span><span class="piq-demo-marker">Demo data</span></div>
+          <div class="piq-card__body piq-stack">
+            <div class="mk-match">
+              <div class="mk-match__col mk-match__col--ok"><span class="piq-overline">Purchase order</span><a href="#" class="mk-strong">4500018769</a>
+                <span class="mk-match__amount" data-src="purchase_orders.json:4500018769.net_amount_eur" data-lang="en">€216,841.04</span>
+                <span class="mk-caption">Created 17 Sep 2026 by Nils Reepschläger (OPB) · 4 lines · DDP · contract CTR-2024-001</span></div>
+              <div class="mk-match__col mk-match__col--ok"><span class="piq-overline">Goods receipt</span><span class="mk-strong">4 of 4 lines fully received</span>
+                <span class="mk-match__amount">205.6 t</span>
+                <span class="mk-caption">Delivered 24 Oct 2026 – 31 Oct 2026 · quantity tolerance 0 % <span class="piq-status piq-status--success">Passed</span></span></div>
+              <div class="mk-match__col mk-match__col--bad"><span class="piq-overline">Invoice</span><span class="mk-strong">BS-26-1404 · 7 Nov 2026</span>
+                <span class="mk-match__amount" data-src="invoices.json:IV-100556.net_amount_eur" data-lang="en">€219,086.08</span>
+                <span class="mk-caption">Net · tax €41,626.36 · gross €260,712.44 · received 9 Nov 2026</span></div>
+            </div>
+            <div class="piq-alert piq-alert--danger" role="status"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Variance +<span data-src="invoices.json:IV-100556.variance_eur" data-lang="en">€2,245.04</span> (1.04 %) — payment blocked.</strong> Unfavourable price variance against the PO; quantities match the goods receipt.</div></div>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="tol-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="tol-h">Tolerance check (ODR-003 D2)</h2><span class="piq-spacer"></span><span class="mk-caption">Both limits must hold; the stricter wins</span></div>
+          <div class="piq-card__body mk-rules">
+            <div class="mk-rule mk-rule--pass"><svg class="piq-icon" aria-hidden="true"><use href="#i-check"/></svg><div><span class="mk-strong">Price: unit price ≤ PO net price + 2 %</span><br><span class="mk-caption">Header variance 1.04 % of €216,841.04 (limit +2 % = €4,336.82)</span></div><span class="piq-status piq-status--success">Within</span></div>
+            <div class="mk-rule mk-rule--fail"><svg class="piq-icon" aria-hidden="true"><use href="#i-x"/></svg><div><span class="mk-strong">Price: line overrun ≤ €100</span><br><span class="mk-caption">€2,245.04 spread over 4 lines ⇒ at least one line overruns by ≥ €561.26. Line-level invoice prices are not in the source data, so lines are not attributed individually.</span></div><span class="piq-status piq-status--danger">Exceeded</span></div>
+            <div class="mk-rule mk-rule--pass"><svg class="piq-icon" aria-hidden="true"><use href="#i-check"/></svg><div><span class="mk-strong">Quantity: invoiced ≤ received − previously invoiced (0 %)</span><br><span class="mk-caption">All 4 lines: ordered = delivered</span></div><span class="piq-status piq-status--success">Within</span></div>
+            <div class="mk-rule mk-rule--result"><svg class="piq-icon" aria-hidden="true"><use href="#i-shield"/></svg><div>Result: blocked — stricter (absolute) limit applies<br><span class="mk-caption">Variance &gt; €1,000 ⇒ buyer's commercial justification <b>and</b> Finance controller acceptance (two persons)</span></div><span class="piq-status piq-status--danger">Blocked</span></div>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="po-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="po-h">PO lines and goods receipt</h2></div>
+          <div class="piq-table-wrap"><table class="piq-table piq-table--dense"><caption class="piq-sr-only">PO lines with goods receipt</caption>
+            <thead><tr><th scope="col" class="piq-num">Line</th><th scope="col">Item</th><th scope="col" class="piq-num">Ordered</th><th scope="col" class="piq-num">Received</th><th scope="col" class="piq-num">PO price (€/t)</th><th scope="col" class="piq-num">PO net (€)</th><th scope="col">Delivered</th></tr></thead>
+            <tbody><tr><td class="piq-num">10</td><td class="mk-nowrap">Bulb flat HP 200x10</td><td class="piq-num">62.3 t</td><td class="piq-num">62.3 t</td><td class="piq-num">1,103.54</td><td class="piq-num">68,750.54</td><td class="mk-nowrap">24 Oct 2026</td></tr><tr><td class="piq-num">20</td><td class="mk-nowrap">Angle profile L 150x90x10</td><td class="piq-num">68.2 t</td><td class="piq-num">68.2 t</td><td class="piq-num">1,055.36</td><td class="piq-num">71,975.55</td><td class="mk-nowrap">27 Oct 2026</td></tr><tr><td class="piq-num">30</td><td class="mk-nowrap">Shipbuilding plate AH36 12 mm</td><td class="piq-num">47.0 t</td><td class="piq-num">47.0 t</td><td class="piq-num">1,002.69</td><td class="piq-num">47,126.43</td><td class="mk-nowrap">28 Oct 2026</td></tr><tr><td class="piq-num">40</td><td class="mk-nowrap">Angle profile L 150x90x10</td><td class="piq-num">28.1 t</td><td class="piq-num">28.1 t</td><td class="piq-num">1,031.62</td><td class="piq-num">28,988.52</td><td class="mk-nowrap">31 Oct 2026</td></tr></tbody></table></div>
+          <div class="piq-card__body"><p class="mk-caption">All 4 lines: received quantity = ordered quantity (quantity match passed). Invoice line prices are not in invoices.json.</p></div>
+        </section>
+        <section class="piq-card" id="inv-hist" aria-labelledby="ih-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="ih-h">History (audit trail)</h2></div>
+          <div class="piq-card__body"><ol class="mk-timeline">
+            <li><time>17 Sep 2026</time>Nils Reepschläger created PO 4500018769 (€216,841.04), approval status approved</li>
+            <li><time>24 Oct 2026 – 31 Oct 2026</time>Goods received, 4 lines</li>
+            <li><time>9 Nov 2026</time>Invoice BS-26-1404 received · AP clerk Greta Hafenmeyer · match status exception (price variance)</li>
+            <li><time>30 Nov 2026</time>Still open: no justification and no acceptance recorded (resolution empty)</li>
+          </ol></div>
+        </section>
+      </div>
+      <aside class="piq-stack" aria-label="Exception resolution">
+        <section class="piq-card mk-decision" aria-labelledby="acc-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="acc-h">Variance acceptance</h2></div>
+          <div class="piq-card__body piq-stack">
+            <ol class="mk-steps">
+              <li class="mk-step mk-step--current"><span class="mk-step__dot" aria-hidden="true">1</span><div class="mk-step__body"><span class="mk-strong">Buyer's commercial justification</span><span class="mk-small">Nils Reepschläger · PO creator · required because variance &gt; €1,000</span><span class="piq-status piq-status--warning">Awaiting proposal</span></div></li>
+              <li class="mk-step"><span class="mk-step__dot" aria-hidden="true">2</span><div class="mk-step__body"><span class="mk-strong">Finance controller acceptance</span><span class="mk-small">Sabine Reuter (you) · mandatory reason</span><span class="piq-status">Not started</span></div></li>
+            </ol>
+            <div class="mk-note"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-info"/></svg><span>Context from contract <b>CTR-2024-001</b>: price adjustment <b>steel index quarterly</b>, NET45. A steel-index adjustment may justify the variance — the buyer must document it.</span></div>
+            <div class="piq-field"><label class="piq-label" for="rsn">Reason <span class="mk-caption">(required)</span></label><textarea class="piq-textarea" id="rsn" aria-describedby="rsn-h"></textarea><span class="mk-caption" id="rsn-h">Do not enter sensitive personal data.</span></div>
+            <div class="mk-actions"><button class="piq-btn piq-btn--primary" type="button" disabled aria-describedby="acc-why"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-check"/></svg>Accept variance</button>
+              <button class="piq-btn piq-btn--secondary" type="button">Request justification</button>
+              <button class="piq-btn piq-btn--danger" type="button">Reject, request credit note</button></div>
+            <span class="mk-disabled-reason" id="acc-why"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>Accept is enabled when the buyer's justification is recorded (variance &gt; €1,000, ODR-003 D2).</span>
+            <div class="mk-note"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-flow"/></svg><span>Notification flow <b>Flow 'Invoice exception notification'</b> <span class="piq-badge piq-badge--warning">MOCK</span> · last run 30 Nov 2026, 15:00 UTC, success. Notifications contain no prices (SR-43).</span></div>
+          </div>
+        </section>
+        <section class="piq-card" aria-labelledby="buy-h">
+          <div class="piq-card__header"><h2 class="piq-card__title" id="buy-h">What the buyer sees</h2></div>
+          <div class="piq-card__body piq-stack piq-stack--tight">
+            <button class="piq-btn piq-btn--primary" type="button">Propose justification</button>
+            <span class="mk-disabled-reason"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>Nils Reepschläger created PO 4500018769 and cannot accept this exception (SOD-03). No Accept button is shown.</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <div class="mk-note mk-sp-4"><svg class="piq-icon piq-icon--sm" aria-hidden="true"><use href="#i-alert"/></svg><span><b>Data note (defect P1-008-D1):</b> invoices.json has <code>buyer_justification_required: false</code> for IV-100556 although the variance is €2,245.04 (&gt; €1,000). The mockup follows ODR-003 D2; the dataset flag should be aligned by data-ai-lead.</span></div>
+    <section class="mk-section" aria-labelledby="st-h"><h2 class="mk-h3" id="st-h">Screen states (specified in docs/design/screen-specs-product.md)</h2><div class="mk-states mk-sp-2"><div class="mk-state"><span class="mk-caption">Loading</span><div aria-busy="true" class="piq-stack piq-stack--tight"><span class="piq-skeleton piq-skeleton--text-lg"></span><span class="piq-skeleton"></span><span class="piq-skeleton piq-skeleton--block"></span></div></div><div class="mk-state"><span class="mk-caption">Error</span><div class="piq-alert piq-alert--danger" role="alert"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-alert"/></svg><div><strong>Match data could not be loaded</strong><p class="mk-small">Try again. If it keeps failing, contact your administrator with correlation ID ⟨runtime value⟩.</p></div></div></div><div class="mk-state"><span class="mk-caption">Permission denied</span><div class="piq-empty"><svg class="piq-icon piq-icon--lg" aria-hidden="true"><use href="#i-lock"/></svg><div class="piq-empty__title">Access denied</div><p class="piq-empty__text">Invoices are visible to buyers, Finance and auditors. Correlation ID ⟨runtime value⟩. Request access from your Tenant Admin.</p></div></div><div class="mk-state"><span class="mk-caption">Resolved</span><div class="piq-alert piq-alert--success" role="status"><svg class="piq-icon piq-alert__icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Variance accepted</strong><p class="mk-small">Shows who accepted, the reason and the buyer justification; payment block released.</p></div></div></div></div></section>
+
+  </main>
+</div>
+</body>
+</html>

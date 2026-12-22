@@ -1,0 +1,901 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "tenant": "Nordic Marine Industries GmbH (fictional)",
+    "generator": "tools/gen_demo_data.py",
+    "seed": 20261202,
+    "schema_version": "1.0",
+    "as_of": "2026-11-30",
+    "file": "tenant.json",
+    "description": "Tenant master data: company, plants, org units, cost centres, demo users, approval policy, FX rates.",
+    "base_currency": "EUR",
+    "disclaimer": "Fictional demo data. Companies, persons, identifiers and figures are invented; any resemblance to real entities is coincidental.",
+    "notes": [
+      "Users are fictional demo personas aligned with docs/product/prd.md section 3 where persona_id is set."
+    ]
+  },
+  "tenant": {
+    "id": "t-nordic-marine",
+    "name": "Nordic Marine Industries GmbH",
+    "fictional": true,
+    "industry": "Shipbuilding & marine equipment",
+    "headquarters": "Kiel, DE",
+    "employees": 2400,
+    "revenue_eur": 480000000,
+    "fiscal_year": {
+      "type": "CALENDAR",
+      "current": "FY2026",
+      "start_month": 1
+    },
+    "base_currency": "EUR",
+    "reporting_currencies": [
+      "EUR"
+    ],
+    "locales": [
+      "de-DE",
+      "en-GB"
+    ],
+    "erp": {
+      "system": "SAP S/4HANA",
+      "mode": "MOCK",
+      "client": "100"
+    }
+  },
+  "company_codes": [
+    {
+      "code": "NM01",
+      "name": "Nordic Marine Industries GmbH",
+      "country": "DE",
+      "currency": "EUR",
+      "plants": [
+        "KI01",
+        "RO01"
+      ]
+    },
+    {
+      "code": "NM02",
+      "name": "Nordic Marine Industries GmbH, Gdańsk branch",
+      "country": "PL",
+      "currency": "EUR",
+      "local_currency": "PLN",
+      "plants": [
+        "GD01"
+      ]
+    }
+  ],
+  "purchasing_organisation": {
+    "code": "NM00",
+    "name": "Nordic Marine purchasing (central)",
+    "company_codes": [
+      "NM01",
+      "NM02"
+    ]
+  },
+  "plants": [
+    {
+      "id": "PL-KIE",
+      "erp_plant_code": "KI01",
+      "company_code": "NM01",
+      "name": "Kiel",
+      "city": "Kiel",
+      "country": "DE",
+      "employees": 1250,
+      "role_en": "HQ, shipyard & outfitting",
+      "role_de": "Zentrale, Werft & Ausrüstung"
+    },
+    {
+      "id": "PL-ROS",
+      "erp_plant_code": "RO01",
+      "company_code": "NM01",
+      "name": "Rostock",
+      "city": "Rostock",
+      "country": "DE",
+      "employees": 700,
+      "role_en": "Propulsion & hydraulics assembly",
+      "role_de": "Montage Antriebe & Hydraulik"
+    },
+    {
+      "id": "PL-GDN",
+      "erp_plant_code": "GD01",
+      "company_code": "NM02",
+      "name": "Gdańsk",
+      "city": "Gdańsk",
+      "country": "PL",
+      "employees": 450,
+      "role_en": "Hull block fabrication",
+      "role_de": "Sektionsbau"
+    }
+  ],
+  "org_units": [
+    {
+      "id": "OU-NMI",
+      "parent_id": null,
+      "type": "COMPANY",
+      "name_en": "Nordic Marine Industries GmbH",
+      "name_de": "Nordic Marine Industries GmbH"
+    },
+    {
+      "id": "OU-BOARD",
+      "parent_id": "OU-NMI",
+      "type": "BOARD",
+      "name_en": "Executive board",
+      "name_de": "Geschäftsführung"
+    },
+    {
+      "id": "OU-PROC",
+      "parent_id": "OU-BOARD",
+      "type": "FUNCTION",
+      "name_en": "Central procurement",
+      "name_de": "Zentraleinkauf"
+    },
+    {
+      "id": "OU-PROC-DIR",
+      "parent_id": "OU-PROC",
+      "type": "TEAM",
+      "name_en": "Direct materials",
+      "name_de": "Direktes Material"
+    },
+    {
+      "id": "OU-PROC-IND",
+      "parent_id": "OU-PROC",
+      "type": "TEAM",
+      "name_en": "Indirect materials & services",
+      "name_de": "Indirektes Material & Dienstleistungen"
+    },
+    {
+      "id": "OU-FIN",
+      "parent_id": "OU-BOARD",
+      "type": "FUNCTION",
+      "name_en": "Finance & controlling",
+      "name_de": "Finanzen & Controlling"
+    },
+    {
+      "id": "OU-AP",
+      "parent_id": "OU-FIN",
+      "type": "TEAM",
+      "name_en": "Accounts payable",
+      "name_de": "Kreditorenbuchhaltung"
+    },
+    {
+      "id": "OU-AUD",
+      "parent_id": "OU-BOARD",
+      "type": "FUNCTION",
+      "name_en": "Internal audit",
+      "name_de": "Interne Revision"
+    },
+    {
+      "id": "OU-OPS",
+      "parent_id": "OU-BOARD",
+      "type": "FUNCTION",
+      "name_en": "Operations",
+      "name_de": "Produktion"
+    },
+    {
+      "id": "OU-PL-KIE",
+      "parent_id": "OU-OPS",
+      "type": "PLANT",
+      "name_en": "Plant Kiel",
+      "name_de": "Werk Kiel"
+    },
+    {
+      "id": "OU-PL-ROS",
+      "parent_id": "OU-OPS",
+      "type": "PLANT",
+      "name_en": "Plant Rostock",
+      "name_de": "Werk Rostock"
+    },
+    {
+      "id": "OU-PL-GDN",
+      "parent_id": "OU-OPS",
+      "type": "PLANT",
+      "name_en": "Plant Gdańsk",
+      "name_de": "Werk Gdańsk"
+    },
+    {
+      "id": "OU-ENG",
+      "parent_id": "OU-BOARD",
+      "type": "FUNCTION",
+      "name_en": "Engineering",
+      "name_de": "Konstruktion"
+    },
+    {
+      "id": "OU-QM",
+      "parent_id": "OU-BOARD",
+      "type": "FUNCTION",
+      "name_en": "Quality management",
+      "name_de": "Qualitätsmanagement"
+    },
+    {
+      "id": "OU-IT",
+      "parent_id": "OU-BOARD",
+      "type": "FUNCTION",
+      "name_en": "IT",
+      "name_de": "IT"
+    }
+  ],
+  "cost_centres": [
+    {
+      "id": "KIE-4100",
+      "plant_id": "PL-KIE",
+      "function_code": "4100",
+      "name_en": "Hull production",
+      "name_de": "Rumpfbau",
+      "manager_user_id": "U-016"
+    },
+    {
+      "id": "KIE-4200",
+      "plant_id": "PL-KIE",
+      "function_code": "4200",
+      "name_en": "Outfitting & assembly",
+      "name_de": "Ausrüstung & Montage",
+      "manager_user_id": "U-016"
+    },
+    {
+      "id": "KIE-4300",
+      "plant_id": "PL-KIE",
+      "function_code": "4300",
+      "name_en": "Maintenance",
+      "name_de": "Instandhaltung",
+      "manager_user_id": "U-016"
+    },
+    {
+      "id": "KIE-4400",
+      "plant_id": "PL-KIE",
+      "function_code": "4400",
+      "name_en": "Logistics & warehouse",
+      "name_de": "Logistik & Lager",
+      "manager_user_id": "U-016"
+    },
+    {
+      "id": "KIE-4500",
+      "plant_id": "PL-KIE",
+      "function_code": "4500",
+      "name_en": "Quality",
+      "name_de": "Qualität",
+      "manager_user_id": "U-016"
+    },
+    {
+      "id": "KIE-5100",
+      "plant_id": "PL-KIE",
+      "function_code": "5100",
+      "name_en": "Engineering",
+      "name_de": "Konstruktion",
+      "manager_user_id": "U-016"
+    },
+    {
+      "id": "KIE-6100",
+      "plant_id": "PL-KIE",
+      "function_code": "6100",
+      "name_en": "IT",
+      "name_de": "IT",
+      "manager_user_id": "U-016"
+    },
+    {
+      "id": "KIE-7100",
+      "plant_id": "PL-KIE",
+      "function_code": "7100",
+      "name_en": "Administration",
+      "name_de": "Verwaltung",
+      "manager_user_id": "U-016"
+    },
+    {
+      "id": "ROS-4100",
+      "plant_id": "PL-ROS",
+      "function_code": "4100",
+      "name_en": "Hull production",
+      "name_de": "Rumpfbau",
+      "manager_user_id": "U-017"
+    },
+    {
+      "id": "ROS-4200",
+      "plant_id": "PL-ROS",
+      "function_code": "4200",
+      "name_en": "Outfitting & assembly",
+      "name_de": "Ausrüstung & Montage",
+      "manager_user_id": "U-017"
+    },
+    {
+      "id": "ROS-4300",
+      "plant_id": "PL-ROS",
+      "function_code": "4300",
+      "name_en": "Maintenance",
+      "name_de": "Instandhaltung",
+      "manager_user_id": "U-017"
+    },
+    {
+      "id": "ROS-4400",
+      "plant_id": "PL-ROS",
+      "function_code": "4400",
+      "name_en": "Logistics & warehouse",
+      "name_de": "Logistik & Lager",
+      "manager_user_id": "U-017"
+    },
+    {
+      "id": "ROS-4500",
+      "plant_id": "PL-ROS",
+      "function_code": "4500",
+      "name_en": "Quality",
+      "name_de": "Qualität",
+      "manager_user_id": "U-017"
+    },
+    {
+      "id": "ROS-5100",
+      "plant_id": "PL-ROS",
+      "function_code": "5100",
+      "name_en": "Engineering",
+      "name_de": "Konstruktion",
+      "manager_user_id": "U-017"
+    },
+    {
+      "id": "ROS-6100",
+      "plant_id": "PL-ROS",
+      "function_code": "6100",
+      "name_en": "IT",
+      "name_de": "IT",
+      "manager_user_id": "U-017"
+    },
+    {
+      "id": "ROS-7100",
+      "plant_id": "PL-ROS",
+      "function_code": "7100",
+      "name_en": "Administration",
+      "name_de": "Verwaltung",
+      "manager_user_id": "U-017"
+    },
+    {
+      "id": "GDN-4100",
+      "plant_id": "PL-GDN",
+      "function_code": "4100",
+      "name_en": "Hull production",
+      "name_de": "Rumpfbau",
+      "manager_user_id": "U-018"
+    },
+    {
+      "id": "GDN-4200",
+      "plant_id": "PL-GDN",
+      "function_code": "4200",
+      "name_en": "Outfitting & assembly",
+      "name_de": "Ausrüstung & Montage",
+      "manager_user_id": "U-018"
+    },
+    {
+      "id": "GDN-4300",
+      "plant_id": "PL-GDN",
+      "function_code": "4300",
+      "name_en": "Maintenance",
+      "name_de": "Instandhaltung",
+      "manager_user_id": "U-018"
+    },
+    {
+      "id": "GDN-4400",
+      "plant_id": "PL-GDN",
+      "function_code": "4400",
+      "name_en": "Logistics & warehouse",
+      "name_de": "Logistik & Lager",
+      "manager_user_id": "U-018"
+    },
+    {
+      "id": "GDN-4500",
+      "plant_id": "PL-GDN",
+      "function_code": "4500",
+      "name_en": "Quality",
+      "name_de": "Qualität",
+      "manager_user_id": "U-018"
+    },
+    {
+      "id": "GDN-5100",
+      "plant_id": "PL-GDN",
+      "function_code": "5100",
+      "name_en": "Engineering",
+      "name_de": "Konstruktion",
+      "manager_user_id": "U-018"
+    },
+    {
+      "id": "GDN-6100",
+      "plant_id": "PL-GDN",
+      "function_code": "6100",
+      "name_en": "IT",
+      "name_de": "IT",
+      "manager_user_id": "U-018"
+    },
+    {
+      "id": "GDN-7100",
+      "plant_id": "PL-GDN",
+      "function_code": "7100",
+      "name_en": "Administration",
+      "name_de": "Verwaltung",
+      "manager_user_id": "U-018"
+    }
+  ],
+  "users": [
+    {
+      "id": "U-001",
+      "display_name": "Dr. Katrin Albers",
+      "role": "procurement_head",
+      "rbac_role": "PM",
+      "persona_id": "P-01",
+      "org_unit_id": "OU-PROC",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": 250000,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-002",
+      "display_name": "Michael Jansen",
+      "role": "executive",
+      "rbac_role": "EXE",
+      "persona_id": "P-10",
+      "org_unit_id": "OU-BOARD",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-003",
+      "display_name": "Jonas Wendt",
+      "role": "buyer_strategic",
+      "rbac_role": "STB",
+      "persona_id": "P-02",
+      "org_unit_id": "OU-PROC-DIR",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [
+        "STL"
+      ],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-004",
+      "display_name": "Marta Kowalska",
+      "role": "buyer_operational",
+      "rbac_role": "OPB",
+      "persona_id": "P-03",
+      "org_unit_id": "OU-PROC",
+      "plant_id": "PL-GDN",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-005",
+      "display_name": "Henrik Sørensen",
+      "role": "category_manager",
+      "rbac_role": "CAT",
+      "persona_id": "P-04",
+      "org_unit_id": "OU-PROC-DIR",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [
+        "ELA",
+        "ENG"
+      ],
+      "approval_limit_eur": 25000,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-006",
+      "display_name": "Lea Hoffmann",
+      "role": "supplier_manager",
+      "rbac_role": "SUP",
+      "persona_id": "P-05",
+      "org_unit_id": "OU-QM",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-007",
+      "display_name": "Tobias Krüger",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": "P-06",
+      "org_unit_id": "OU-PL-ROS",
+      "plant_id": "PL-ROS",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-008",
+      "display_name": "Sabine Reuter",
+      "role": "finance_controller",
+      "rbac_role": "FIN",
+      "persona_id": "P-07",
+      "org_unit_id": "OU-FIN",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-009",
+      "display_name": "Felix Brandt",
+      "role": "tenant_admin",
+      "rbac_role": "TA",
+      "persona_id": "P-08",
+      "org_unit_id": "OU-IT",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-010",
+      "display_name": "Ingrid Lund",
+      "role": "auditor",
+      "rbac_role": "AUD",
+      "persona_id": "P-09",
+      "org_unit_id": "OU-AUD",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-011",
+      "display_name": "Malin Kiesberg",
+      "role": "category_manager",
+      "rbac_role": "CAT",
+      "persona_id": null,
+      "org_unit_id": "OU-PROC-DIR",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [
+        "STL",
+        "CAF",
+        "COT"
+      ],
+      "approval_limit_eur": 25000,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-012",
+      "display_name": "Tomasz Wydmiński",
+      "role": "category_manager",
+      "rbac_role": "CAT",
+      "persona_id": null,
+      "org_unit_id": "OU-PROC-DIR",
+      "plant_id": "PL-ROS",
+      "category_responsibility": [
+        "PRP",
+        "HYD"
+      ],
+      "approval_limit_eur": 25000,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-013",
+      "display_name": "Svenja Möllerhoff",
+      "role": "category_manager",
+      "rbac_role": "CAT",
+      "persona_id": null,
+      "org_unit_id": "OU-PROC-IND",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [
+        "MRO",
+        "LOG",
+        "ITS"
+      ],
+      "approval_limit_eur": 25000,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-014",
+      "display_name": "Nils Reepschläger",
+      "role": "buyer_operational",
+      "rbac_role": "OPB",
+      "persona_id": null,
+      "org_unit_id": "OU-PROC",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-015",
+      "display_name": "Paula Ankerholt",
+      "role": "buyer_operational",
+      "rbac_role": "OPB",
+      "persona_id": null,
+      "org_unit_id": "OU-PROC",
+      "plant_id": "PL-ROS",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-016",
+      "display_name": "Lars Tidemann",
+      "role": "plant_manager",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-KIE",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": 5000,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-017",
+      "display_name": "Birte Wellhöft",
+      "role": "plant_manager",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-ROS",
+      "plant_id": "PL-ROS",
+      "category_responsibility": [],
+      "approval_limit_eur": 5000,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-018",
+      "display_name": "Piotr Bursztynowicz",
+      "role": "plant_manager",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-GDN",
+      "plant_id": "PL-GDN",
+      "category_responsibility": [],
+      "approval_limit_eur": 5000,
+      "approver_attribute": true,
+      "fictional": true
+    },
+    {
+      "id": "U-019",
+      "display_name": "Greta Hafenmeyer",
+      "role": "ap_clerk",
+      "rbac_role": "APC",
+      "persona_id": null,
+      "org_unit_id": "OU-AP",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-020",
+      "display_name": "Mats Dünenberg",
+      "role": "data_steward",
+      "rbac_role": "DST",
+      "persona_id": null,
+      "org_unit_id": "OU-IT",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-021",
+      "display_name": "Anke Werftmann",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-KIE",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-022",
+      "display_name": "Bjarne Spantholz",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-KIE",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-023",
+      "display_name": "Clara Kielwasser",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-ENG",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-024",
+      "display_name": "Dirk Bugsier",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-IT",
+      "plant_id": "PL-KIE",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-025",
+      "display_name": "Emil Pollerbeck",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-ROS",
+      "plant_id": "PL-ROS",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-026",
+      "display_name": "Femke Schottwand",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-ROS",
+      "plant_id": "PL-ROS",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-027",
+      "display_name": "Gesa Ruderhaus",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-ROS",
+      "plant_id": "PL-ROS",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-028",
+      "display_name": "Irena Kotwicka",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-GDN",
+      "plant_id": "PL-GDN",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-029",
+      "display_name": "Jakub Żaglewski",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-GDN",
+      "plant_id": "PL-GDN",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-030",
+      "display_name": "Karolina Burtowa",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-GDN",
+      "plant_id": "PL-GDN",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    },
+    {
+      "id": "U-031",
+      "display_name": "Leon Kabelgatt",
+      "role": "requester",
+      "rbac_role": "REQ",
+      "persona_id": null,
+      "org_unit_id": "OU-PL-GDN",
+      "plant_id": "PL-GDN",
+      "category_responsibility": [],
+      "approval_limit_eur": null,
+      "approver_attribute": false,
+      "fictional": true
+    }
+  ],
+  "approval_policy": {
+    "currency": "EUR",
+    "source": "ODR-003 D1 (product default, tenant-configurable)",
+    "levels": [
+      {
+        "level": 1,
+        "band": "A",
+        "role": "COST_CENTRE_MANAGER",
+        "applies_above_eur": 0,
+        "parallel_with_role": null
+      },
+      {
+        "level": 2,
+        "band": "B",
+        "role": "CATEGORY_MANAGER",
+        "applies_above_eur": 5000,
+        "parallel_with_role": null
+      },
+      {
+        "level": 3,
+        "band": "C",
+        "role": "PROCUREMENT_MANAGER",
+        "applies_above_eur": 25000,
+        "parallel_with_role": null
+      },
+      {
+        "level": 4,
+        "band": "D",
+        "role": "FINANCE_CONTROLLER",
+        "applies_above_eur": 250000,
+        "parallel_with_role": "PROCUREMENT_MANAGER"
+      },
+      {
+        "level": 5,
+        "band": "E",
+        "role": "EXECUTIVE",
+        "applies_above_eur": 1000000,
+        "parallel_with_role": null
+      }
+    ],
+    "catalogue_auto_approval": "Band A only: all lines catalogue/framework items, qualified supplier, budget available",
+    "buyer_is_approver": false,
+    "note": "Level 1 always applies; higher levels are added when the amount exceeds the bound. Bands A-E per ODR-003 D1 are in force. Band E (EXECUTIVE) is approved by an executive holding the board_approver attribute (CISO decision, RBAC matrix section 5.3); the ODR-003 fallback (finance controller with board-level limit) is not used by this tenant."
+  },
+  "fx_rates": [
+    {
+      "currency": "EUR",
+      "eur_per_unit": 1.0,
+      "rate_date": "2026-11-27",
+      "source": "synthetic fixed rate"
+    },
+    {
+      "currency": "SEK",
+      "eur_per_unit": 0.087,
+      "rate_date": "2026-11-27",
+      "source": "synthetic fixed rate"
+    },
+    {
+      "currency": "NOK",
+      "eur_per_unit": 0.085,
+      "rate_date": "2026-11-27",
+      "source": "synthetic fixed rate"
+    },
+    {
+      "currency": "PLN",
+      "eur_per_unit": 0.234,
+      "rate_date": "2026-11-20",
+      "source": "synthetic fixed rate"
+    }
+  ]
+}
